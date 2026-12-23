@@ -24,7 +24,7 @@ test('依變爻數選擇要讀的段落', () => {
   assert.deepEqual(f([9, 9, 9, 7, 7, 7]), ['本卦乾・卦辭', '之卦否・卦辭']);
   assert.deepEqual(f([9, 9, 9, 9, 7, 7]), ['之卦觀・九五', '之卦觀・上九']);
   assert.deepEqual(f([9, 9, 9, 9, 9, 7]), ['之卦剝・上九']);
-  assert.deepEqual(cast([9, 9, 9, 9, 9, 9]).focus[0], { from: '乾・用九', text: '見群龍無首，吉。', stage: null });
+  assert.deepEqual(cast([9, 9, 9, 9, 9, 9]).focus[0], { from: '乾・用九', text: '見群龍無首，吉。', plain: '出現一群龍，沒有誰搶著當頭，吉利。', stage: null });
   assert.deepEqual(f([9, 6, 6, 6, 6, 6]), ['之卦姤・卦辭']);
   assert.equal(cast([7, 7, 7, 7, 7, 7]).changed, null);
 });
@@ -42,4 +42,23 @@ test('梅花：數字與時間', () => {
   const t = castTime(new Date(2026, 11, 22, 16, 0)); // 農曆丙午年十一月十四日申時：午7+11+14=32，+9=41
   assert.equal(t.from, '農曆午年 11 月 14 日 申時');
   assert.deepEqual([read(t).primary.full, read(t).moving], ['地天泰', [4]]);
+});
+
+test('卦辭與爻辭都有白話，吉凶斷語沒有漏掉也沒有多出來', () => {
+  const must: [string, RegExp][] = [['吉', /吉/], ['凶', /凶/], ['厲', /危/], ['吝', /難堪/], ['無攸利', /沒有好處/], ['無不利', /沒有什麼不利/], ['無咎', /過錯|怪/], ['悔亡', /懊悔.*消失/], ['無悔', /沒有懊悔/], ['眚', /災/]];
+  let n = 0;
+  for (const h of hexagrams) {
+    const src = [h.judgment, ...h.lines, ...(h.all ? [h.all] : [])];
+    assert.equal(h.plain.length, src.length, h.name);
+    src.forEach((s, i) => {
+      const p = h.plain[i], bare = p.replace(/（[^）]*）/g, ''); n++;
+      assert.match(p, /[。）]$/, h.name + i); assert.doesNotMatch(p, /undefined|\|/);
+      for (const [k, v] of must) if (s.includes(k)) assert.match(p, v, `${h.name}${i} ${k}`);
+      if (!s.includes('吉')) assert.doesNotMatch(bare.replace('考察吉凶', ''), /吉/, h.name + i);
+      if (!s.includes('凶')) assert.doesNotMatch(bare.replace('考察吉凶', ''), /凶/, h.name + i);
+    });
+  }
+  assert.equal(n, 64 + 384 + 2);
+  assert.match(cast([9, 8, 8, 8, 8, 8]).focus[0].plain, /不遠就回頭/);
+  assert.match(cast([7, 8, 8, 8, 8, 8]).focus[0].plain, /七天就回來/);
 });

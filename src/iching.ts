@@ -13,11 +13,14 @@ const TRI: Record<string, { bits: string; element: string; image: string }> = {
 };
 const XIANTIAN = Object.keys(TRI); // 先天數 1..8 的順序
 
-export interface Hexagram { no: number; name: string; full: string; upper: string; lower: string; judgment: string; lines: string[]; situation: string; advice: string; all?: string }
-const HEX = new Map<string, Hexagram>(readFileSync(new URL('../rules/iching.txt', import.meta.url), 'utf8').split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => {
+export interface Hexagram { no: number; name: string; full: string; upper: string; lower: string; judgment: string; lines: string[]; situation: string; advice: string; all?: string; plain: string[] }
+const rowsOf = (s: string) => s.split(/\r?\n/).filter((l) => l && !l.startsWith('#'));
+/** 白話：卦序 → [卦辭, 初爻…上爻, 用九或用六]。 */
+const PLAIN = new Map(rowsOf(readFileSync(new URL('../rules/iching-plain.txt', import.meta.url), 'utf8')).map((l) => { const f = l.split('|'); return [+f[0], f.slice(1)] as [number, string[]]; }));
+const HEX = new Map<string, Hexagram>(rowsOf(readFileSync(new URL('../rules/iching.txt', import.meta.url), 'utf8')).map((l) => {
   const f = l.split('|'), [upper, lower] = f[2];
   const full = upper === lower ? `${f[1]}為${TRI[upper].image}` : `${TRI[upper].image}${TRI[lower].image}${f[1]}`;
-  return [TRI[lower].bits + TRI[upper].bits, { no: +f[0], name: f[1], full, upper, lower, judgment: f[3], lines: f.slice(4, 10), situation: f[10], advice: f[11], all: f[12] }];
+  return [TRI[lower].bits + TRI[upper].bits, { no: +f[0], name: f[1], full, upper, lower, judgment: f[3], lines: f.slice(4, 10), situation: f[10], advice: f[11], all: f[12], plain: PLAIN.get(+f[0])! }];
 }));
 export const STAGE = ['剛起步，還在底層', '站穩內在，漸有基礎', '內外交界，容易不安', '靠近核心，需要謹慎', '位置成熟，能夠主導', '走到頂點，將要轉變'];
 export const hexagrams = [...HEX.entries()].map(([bits, x]) => ({ ...x, bits }));
@@ -69,9 +72,9 @@ export function read(cast: Cast) {
   if (lines.length !== 6 || !lines.every((v) => [6, 7, 8, 9].includes(v))) throw new Error('卦象資料不正確');
   const primary = HEX.get(bitsOf(lines))!, after = flip(lines), changed = HEX.get(bitsOf(after))!;
   const moving = lines.flatMap((v, i) => (v === 6 || v === 9 ? [i] : [])), still = [0, 1, 2, 3, 4, 5].filter((i) => !moving.includes(i));
-  const at = (h: Hexagram, l: Lines, label: string) => (i: number) => ({ from: `${label}${h.name}・${lineName(i, l[i] % 2 === 1)}`, text: h.lines[i], stage: STAGE[i] });
+  const at = (h: Hexagram, l: Lines, label: string) => (i: number) => ({ from: `${label}${h.name}・${lineName(i, l[i] % 2 === 1)}`, text: h.lines[i], plain: h.plain[i + 1], stage: STAGE[i] });
   const p = at(primary, lines, '本卦'), c = at(changed, after, '之卦');
-  const judge = (h: Hexagram, label: string) => ({ from: `${label}${h.name}・卦辭`, text: h.judgment, stage: null as string | null });
+  const judge = (h: Hexagram, label: string) => ({ from: `${label}${h.name}・卦辭`, text: h.judgment, plain: h.plain[0], stage: null as string | null });
   const [rule, focus] = [
     () => ['沒有變爻：局面還算穩定，看本卦卦辭。', [judge(primary, '本卦')]],
     () => ['一個變爻：看本卦那一爻。', [p(moving[0])]],
@@ -79,7 +82,7 @@ export function read(cast: Cast) {
     () => ['三個變爻：本卦與之卦的卦辭一起看。', [judge(primary, '本卦'), judge(changed, '之卦')]],
     () => ['四個變爻：看之卦沒變的兩爻，以下面的為主。', [c(still[0]), c(still[1])]],
     () => ['五個變爻：看之卦唯一沒變的那一爻。', [c(still[0])]],
-    () => primary.all ? ['六爻全變：乾坤兩卦另有專屬的一句。', [{ from: `${primary.name}・用${primary.name === '乾' ? '九' : '六'}`, text: primary.all, stage: null }]] : ['六爻全變：看之卦卦辭。', [judge(changed, '之卦')]],
+    () => primary.all ? ['六爻全變：乾坤兩卦另有專屬的一句。', [{ from: `${primary.name}・用${primary.name === '乾' ? '九' : '六'}`, text: primary.all, plain: primary.plain[7], stage: null }]] : ['六爻全變：看之卦卦辭。', [judge(changed, '之卦')]],
   ][moving.length]() as [string, ReturnType<typeof judge>[]];
   const brief = ({ no, name, full, judgment, situation, advice }: Hexagram) => ({ no, name, full, judgment, situation, advice });
   return { ...cast, moving, primary: brief(primary), changed: moving.length ? brief(changed) : null, rule, focus, tiyong: cast.method === 'coins' ? null : tiyong(primary, moving[0]) };

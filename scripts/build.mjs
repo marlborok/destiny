@@ -13,7 +13,7 @@ export function build(out = join(root, 'site')) {
 
   // 規則檔包成一個模組，讓原本的 readFileSync 照常使用
   const sources = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.ts') && f !== 'server.ts'), code = Object.fromEntries(sources.map((f) => [f, read('src/' + f)]));
-  const wanted = new Set(Object.values(code).flatMap((s) => [...s.matchAll(/'\.\.\/((?:rules|config)\/[\w.]+)'/g)].map((m) => m[1])));
+  const wanted = new Set(Object.values(code).flatMap((s) => [...s.matchAll(/'\.\.\/((?:rules|config)\/[\w.-]+)'/g)].map((m) => m[1])));
   const files = Object.fromEntries([...wanted].sort().map((f) => [f, f.endsWith('.json') ? JSON.stringify(JSON.parse(read(f))) : read(f)]));
   put('calc/files.js', `const F = ${JSON.stringify(files)};\nexport const readFileSync = (u) => { const k = String(u).split('/').slice(-2).join('/'); if (!(k in F)) throw new Error('缺少檔案 ' + k); return F[k]; };\n`);
   // 和 node:crypto 的 randomInt 一樣：不可預測，且每個數字機率相同
