@@ -2,15 +2,11 @@
 /* 中文字體會把 K’iche’ 的撇號畫成全形，改借西文字體 */
 @font-face { font-family: quote; src: local("Segoe UI"), local("Helvetica Neue"), local("Arial"); unicode-range: U+2019; }
 :root {
-  --wall: #00734a; --wall-ink: #f7f6f1; --paper: #f7f6f1; --stub: #dfddd2; --ink: #17181a; --soft: #595b58; --line: #c9c7bb; --tint: #ecebe2;
-  --red: #c8161d; --green: #00734a; --earth: #a8690a; --on: #fff;
-  --red-f: #c8161d; --green-f: #00734a; --num-c: #c8161d;
+  color-scheme: dark; /* 固定深色，不跟著裝置的淺色設定變 */
+  --wall: #04291c; --wall-ink: #e6e4d9; --paper: #1b1c1b; --stub: #2c2e2b; --ink: #edebe1; --soft: #aeaea4; --line: #44463f; --tint: #272926; --red: #ff6f66; --green: #56c296; --red-f: #cf222b; --green-f: #0a7a52; --num-c: #e8353c; --earth: #a46608; --on: #fff;
   --serif: quote, "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
   --sans: quote, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei UI", sans-serif;
   --num: "Bodoni MT", "Bodoni 72", Didot, "Noto Serif TC", serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --wall: #04291c; --wall-ink: #e6e4d9; --paper: #1b1c1b; --stub: #2c2e2b; --ink: #edebe1; --soft: #aeaea4; --line: #44463f; --tint: #272926; --red: #ff6f66; --green: #56c296; --red-f: #cf222b; --green-f: #0a7a52; --num-c: #e8353c; }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -67,7 +63,7 @@ button.link:hover { color: var(--red); }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 input, select, textarea { width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid var(--ink); background: transparent; }
 input[type="checkbox"] { width: 20px; min-height: 20px; margin: 0 8px 0 0; vertical-align: -4px; accent-color: var(--red); }
-option { color: #17181a; background: #fff; }
+option { color: var(--ink); background: var(--paper); }
 label { display: block; margin-bottom: 16px; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0 12px; }
 summary { cursor: pointer; min-height: 32px; }
@@ -101,8 +97,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 3px solid var(--ink); 
 .do p { align-self: center; margin: 0; line-height: 1.5; padding-right: 8px; }
 .signals { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; padding: 8px 0; font-size: 15px; }
 .phase { display: flex; align-items: center; gap: 8px; }
-.moon .dark { fill: var(--ink); } .moon .lit { fill: var(--paper); } .moon .rim { fill: none; stroke: var(--ink); stroke-width: 4; }
-@media (prefers-color-scheme: dark) { .moon .dark { fill: var(--paper); } .moon .lit { fill: var(--ink); } }
+.moon .dark { fill: var(--paper); } .moon .lit { fill: var(--ink); } .moon .rim { fill: none; stroke: var(--ink); stroke-width: 4; }
 .stamp { position: absolute; right: 0; top: 64px; margin: 0; padding: 4px 12px; border: 2px solid var(--green); color: var(--green); font: 900 18px/1.4 var(--serif); transform: rotate(-4deg); background: var(--paper); }
 .turns { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0 16px; }
 .torn { position: absolute; inset: 0 0 auto; z-index: 5; pointer-events: none; transform-origin: 8% 0; animation: tear .95s cubic-bezier(.5, 0, .9, .6) forwards; box-shadow: 0 2px 0 var(--line); }

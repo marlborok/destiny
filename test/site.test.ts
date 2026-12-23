@@ -35,3 +35,8 @@ test('網站版的亂數：範圍正確，每個數字都抽得到', async () =>
   const { randomInt } = await load('calc/random.js'), n = Array(78).fill(0); for (let i = 0; i < 78000; i++) n[randomInt(78)]++;
   assert.ok(n.every((x) => x > 800 && x < 1200), n.join()); for (let i = 0; i < 200; i++) assert.ok([2, 3].includes(randomInt(2, 4)));
 });
+
+test('固定深色：裝置設成淺色也不變', () => {
+  assert.doesNotMatch(read('style.css'), /prefers-color-scheme/); assert.match(read('style.css'), /color-scheme: dark/);
+  assert.match(read('index.html'), /name="color-scheme" content="dark"/);
+});
