@@ -60,7 +60,7 @@ function profileView() {
     const x = base.places[place.value];
     const loc = x ? { place: x[0], lat: x[1], lon: x[2], tz: x[3] } : { place: name.value, lat: +lat.value, lon: +lon.value, tz: tz.value };
     act(async () => { const r = await api('POST', 'profile', { profile: { dayBoundary: p?.dayBoundary, year: +y.value, month: +m.value, day: +d.value, hour: unknown.checked ? null : +hr.value, minute: unknown.checked ? null : +mi.value, gender: gender.value === 'none' ? null : gender.value, ...loc } }); page = ''; palacePick = null; tab = 'essence'; scrollTo(0, 0); return r; });
-  } }, h('h1', {}, '出生資料'), h('p', {}, '這裡不會存下任何資料。重新整理或關掉頁面後，要再輸入一次。'), HOSTED && h('p', { class: 'soft' }, '計算都在你的瀏覽器裡進行，出生資料不會傳出去。這個網站放在 GitHub，它會記錄訪客的 IP 位址。'), h('p', { class: 'soft' }, '請填國曆與當時鐘面上的時間，夏令時間會自動換算。'),
+  } }, p ? h('h1', {}, '出生資料') : [h('h1', {}, '本命使用說明書'), h('p', { class: 'cover' }, '各家版本不同，僅供參考。'), h('h2', {}, '出生資料')], h('p', {}, '這裡不會存下任何資料。重新整理或關掉頁面後，要再輸入一次。'), HOSTED && h('p', { class: 'soft' }, '計算都在你的瀏覽器裡進行，出生資料不會傳出去。這個網站放在 GitHub，它會記錄訪客的 IP 位址。'), h('p', { class: 'soft' }, '請填國曆與當時鐘面上的時間，夏令時間會自動換算。'),
     h('div', { class: 'row' }, h('label', {}, '西元年', y), h('label', {}, '月', m), h('label', {}, '日', d)),
     h('label', {}, '性別', gender), h('p', { class: 'soft' }, '八字與紫微用性別和出生年，決定十年一段的大運、大限往前排還是往後排。'),
     h('label', {}, unknown, '不知道出生時間'), time, h('label', {}, '出生地', place), custom,

@@ -40,3 +40,8 @@ test('固定深色：裝置設成淺色也不變', () => {
   assert.doesNotMatch(read('style.css'), /prefers-color-scheme/); assert.match(read('style.css'), /color-scheme: dark/);
   assert.match(read('index.html'), /name="color-scheme" content="dark"/);
 });
+
+test('名字：分頁標題、橫條與首頁一致', () => {
+  assert.match(read('index.html'), /<title>本命使用說明書<\/title>/); assert.match(read('index.html'), /class="bind"><span>本命使用說明書/);
+  assert.match(read('app.js'), /'本命使用說明書'/); assert.match(read('app.js'), /各家版本不同，僅供參考。/);
+});
