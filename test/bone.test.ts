@@ -25,3 +25,8 @@ test('年以正月初一為界；閏月有說明；換日與時間不明', () =>
   const late = { ...p, hour: 23 }; assert.deepEqual([natal(late).bone!.parts[2].value, natal({ ...late, dayBoundary: '00:00' }).bone!.parts[2].value], ['廿四', '廿三']);
   assert.equal(natal({ ...p, hour: null, minute: null }).bone, null);
 });
+
+test('查核過的重量：己丑年七錢；癸亥年各版不一，要說明', () => {
+  assert.equal(B.year['己丑'], 7);
+  assert.match(bone({ year: 1983, month: 6, day: 1 }, 0).notes.join(''), /癸亥年各版寫法不同/); assert.doesNotMatch(bone({ year: 1984, month: 6, day: 1 }, 0).notes.join(''), /癸亥/);
+});

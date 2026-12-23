@@ -3,7 +3,8 @@ import * as A from 'astronomy-engine';
 import { SIGNS, angles, houseOf, longitude, signOf } from './astro.ts';
 
 export const J: {
-  nakshatras: [string, string, string, string, string][]; lords: [string, number, string][];
+  /** 宿名、梵名、古書的形狀、主神、短句、近代常見的象徵、《宿曜經》的形狀。 */
+  nakshatras: [string, string, string, string, string, string, string][]; lords: [string, number, string][];
   /** 各月宿對應的共用面向；對不上的留空。 */
   axes: ([string, 1 | -1] | null)[];
   sources: { nakshatra: string; sign: string; dasha: string }; notes: string[];
@@ -26,8 +27,8 @@ export const sidereal = (name: string, utc: Date) => toSidereal(longitude(name, 
 export function meanNode(utc: Date): number { const T = A.MakeTime(utc).tt / 36525; return norm(125.0445479 - 1934.1362891 * T + 0.0020754 * T * T); }
 
 export function nakshatraOf(sid: number) {
-  const x = norm(sid) / SPAN, i = Math.floor(x) % 27, [name, sanskrit, symbol, deity, text] = J.nakshatras[i];
-  return { index: i, name, sanskrit, symbol, deity, text, pada: Math.floor((x % 1) * 4) + 1, passed: x % 1, lord: J.lords[i % 9][0] };
+  const x = norm(sid) / SPAN, i = Math.floor(x) % 27, [name, sanskrit, symbol, deity, text, modern] = J.nakshatras[i];
+  return { index: i, name, sanskrit, symbol, deity, text, modern, pada: Math.floor((x % 1) * 4) + 1, passed: x % 1, lord: J.lords[i % 9][0] };
 }
 
 export interface Period { lord: string; theme: string; start: number; end: number }
@@ -54,7 +55,7 @@ export function jyotish(n: { utc: string; known: boolean }, lat: number, lon: nu
   const naks = [...new Map(moons.map((m) => { const k = nakshatraOf(m); return [k.index, k]; })).values()], signs = [...new Set(moons.map(signOf))];
   const maybe = (list: unknown[]) => (list.length > 1 ? '；當天有變動，擇一' : '');
   const statements = [
-    ...naks.map((k) => ({ id: `JY-NK-${k.sanskrit}`, title: `月宿在${k.name}：${k.symbol}`, basis: `${k.sanskrit}，主神是${k.deity}${n.known ? `；第 ${k.pada} 足` : ''}${maybe(naks)}`, text: k.text, source: J.sources.nakshatra, ...link(J.axes[k.index]) })),
+    ...naks.map((k) => ({ id: `JY-NK-${k.sanskrit}`, title: `月宿在${k.name}：${k.symbol}`, basis: `${k.sanskrit}，主神是${k.deity}；古書畫成${k.symbol}，近代常說${k.modern}${n.known ? `；第 ${k.pada} 足` : ''}${maybe(naks)}`, text: k.text, source: J.sources.nakshatra, ...link(J.axes[k.index]) })),
     ...signs.map((s) => ({ id: `JY-MO-${SIGNS[s]}`, title: `月亮在${SIGNS[s]}（恆星黃道）`, basis: `印度占星把月亮看得比太陽重，代表心${maybe(signs)}`, text: `${traits[s][1]}。`, source: J.sources.sign, ...link([traits[s][2], traits[s][3]]) })),
     ...(asc === null ? [] : [{ id: `JY-AS-${SIGNS[signOf(asc)]}`, title: `上升在${SIGNS[signOf(asc)]}（恆星黃道）`, basis: '代表身體與人生的起點，十二宮由此排起', text: `${traits[signOf(asc)][1]}。`, source: J.sources.sign, ...link([traits[signOf(asc)][2], traits[signOf(asc)][3]]) }]),
   ];

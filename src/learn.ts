@@ -23,6 +23,6 @@ export function dayIn(year: number, month: number, day: number) {
   return {
     date: `${year}/${month}/${day}`, lunar: `${l.getLunarMonth().getName()}${l.getName()}`, pillars: `${pillars[0]}年 ${pillars[1]}月 ${pillars[2]}日`,
     term: d.getTerm().getName(), sun: `太陽在${SIGNS[signOf(longitude('太陽', new Date(Date.UTC(year, month - 1, day, 4))))]}座`,
-    maya: `${m.name}・${m.haab}（長曆 ${m.long}）`, nakshatra: `正午月亮在${k.name}（${k.sanskrit}），象徵是${k.symbol}`, mayaText: `${m.image}：${m.keywords}`,
+    maya: `${m.name}・${m.haab}（長曆 ${m.long}）`, nakshatra: `正午月亮在${k.name}（${k.sanskrit}），古書畫成${k.symbol}`, mayaText: `${m.image}：${m.keywords}`,
   };
 }

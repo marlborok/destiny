@@ -1,4 +1,4 @@
-import { h, deg, sheet, sides, bazi, ziwei, astro, jyotish, maya, yijing, tarot, tide, solar, lunar, kinship, EL, STEMS, BRANCH_EL } from './charts.js';
+import { h, deg, sheet, sides, bazi, ziwei, astro, jyotish, maya, yijing, tarot, waiteView, tide, solar, lunar, kinship, EL, STEMS, BRANCH_EL } from './charts.js';
 import { api, HOSTED, FAILED } from './api.js';
 const app = document.getElementById('app'), statusEl = document.getElementById('status');
 /** 出生資料與所有結果只放在這些變數裡，不寫進電腦或瀏覽器；重新整理就清空。 */
@@ -152,9 +152,9 @@ function tarotView(T) {
   const picture = (c) => h('img', { class: `tarot-img${c.reversed ? ' reversed' : ''}`, src: c.image, alt: '', width: 220, height: 380, onerror: (ev) => ev.target.replaceWith(textCard(c)) });
   return h('section', { class: 'panel west' }, h('h3', {}, T.cards.length === 1 ? '塔羅：一張牌' : '塔羅：三張牌'), h('div', { class: 'cols three gap-s' }, T.cards.map((c) => h('article', {}, h('h4', {}, c.position),
     picture(c),
-    h('p', {}, h('strong', {}, c.name + (c.reversed ? '（逆位）' : '（正位）'))), h('p', {}, c.text), h('p', { class: 'soft' }, `畫面：${c.scene}`), h('p', { class: 'soft' }, c.topic)))),
+    h('p', {}, h('strong', {}, c.name + (c.reversed ? '（逆位）' : '（正位）'))), h('p', {}, c.text), h('p', { class: 'soft' }, `畫面：${c.scene}`), h('p', { class: 'soft' }, c.topic), waiteView(T.waite, [[c.reversed ? '逆位' : '正位', c.waite]])))),
     T.pattern && h('p', {}, T.pattern),
-    h('details', { class: 'soft' }, h('summary', {}, '出處與說明'), h('p', {}, '牌面是 1909 年萊德偉特塔羅，Pamela Colman Smith 繪，圖片取自 Wikimedia Commons（標示為公領域），存在這台電腦。含義取通行說法，白話由本專案整理。三個位置是本專案設計的牌陣。抽牌是隨機的，沒有被證實能預測事實；死神、高塔等牌也不是壞事預告。')));
+    h('details', { class: 'soft' }, h('summary', {}, '出處與說明'), h('p', {}, '牌面是 1909 年萊德偉特塔羅，Pamela Colman Smith 繪，圖片取自 Wikimedia Commons（標示為公領域），存在這台電腦。牌義短句是現代常見的讀法，由本專案整理；和設計者偉特 1910 年原書的寫法常常不同，可以在每張牌下面展開對照。三個位置是本專案設計的牌陣。抽牌是隨機的，沒有被證實能預測事實；死神、高塔等牌也不是壞事預告。')));
 }
 
 function readingPage(m) {

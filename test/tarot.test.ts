@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ask, type Input } from '../src/session.ts';
-import { deck, drawCards, readCards } from '../src/tarot.ts';
+import { deck, deckCards, drawCards, readCards } from '../src/tarot.ts';
 
 test('78 張牌：大牌 22、四花色各 14，欄位齊全不重複', () => {
   assert.equal(new Set(deck.map((c) => c.name)).size, 78);
@@ -39,4 +39,13 @@ test('讀牌：位置、逆位文字與同花色提示', () => {
 test('提問：各種方式給出對應的卦與牌', () => {
   const kinds = (method: Input['method']) => { const r = ask({ question: '換工作前我該看清什麼', thought: '', method }); assert.ok(!('stop' in r)); return [!!r.cast, r.draw?.length ?? 0]; };
   assert.deepEqual([kinds('tarot3'), kinds('coins'), kinds('both'), kinds('tarot1')], [[false, 3], [true, 0], [true, 3], [false, 1]]);
+});
+
+test('偉特原書：78 張正逆位都有原文與白話，只有聖杯二沒寫逆位', () => {
+  const both = deckCards.flatMap((c) => [[c.name + '正', c.waite.upright], [c.name + '逆', c.waite.reversed]] as const);
+  assert.ok(both.every(([, w]) => w.text && w.note)); assert.deepEqual(both.filter(([, w]) => !w.quote).map(([n]) => n), ['聖杯二逆']);
+  const of = (name: string) => deckCards.find((c) => c.name === name)!.waite;
+  assert.match(of('愚者').upright.quote, /^Folly, mania/); assert.match(of('世界').reversed.quote, /^Inertia, fixity/);
+  assert.match(of('權杖國王').upright.quote, /^Dark man/); assert.match(of('錢幣一').upright.quote, /^Perfect contentment/);
+  const r = readCards([{ card: 13, reversed: true }]); assert.equal(r.cards[0].waite.text, of('死神').reversed.text); assert.match(r.waite.url, /wikisource/);
 });

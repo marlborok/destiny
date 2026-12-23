@@ -238,7 +238,7 @@ export function jyotish(P, A, D, day) {
   const planets = spread(J.bodies, (36 / 128) / rad);
   for (const b of planets) { const [x1, y1] = pt(b.b.lon, 168), [x2, y2] = pt(b.b.lon, 296); if (b.b.name === '月亮') g.append(s('line', { x1, y1, x2, y2, class: 'moonline' })); }
   for (const b of planets) g.append(B.add(planet(pt, b, 128, 164, b.b.name === '月亮' ? 'key-star' : ''), `${b.b.name}，印度${A.signs[sign(b.b.lon)][0]}`, tellBody(b.b)));
-  A.nakshatras.forEach(([name, sk, symbol, deity, text], i) => { const at = (i + .5) * SPAN, [x, y] = pt(at, 194), on = i === mansion; g.append(B.add(s('g', { class: `cell${on ? ' on' : ''}` }, s('path', { d: sector(pt, i * SPAN, (i + 1) * SPAN, 168, 220) }), s('text', { x, y: y + 1 }, name[0])), `月宿${name}${on ? '，月亮在這裡' : ''}`, () => ({ kicker: on ? (sure ? (day ? '這天的月亮住在這裡' : '你的月亮住在這裡') : '你的月亮大約在這裡（時間不明）') : `第 ${i + 1} 宿`, title: `${name}・${symbol}`, body: [text, h('p', { class: 'soft' }, `${sk}，主神是${deity}。主星是${A.lords[i % 9][0]}。`)] }))); });
+  A.nakshatras.forEach(([name, sk, symbol, deity, text, modern, sutra], i) => { const at = (i + .5) * SPAN, [x, y] = pt(at, 194), on = i === mansion; g.append(B.add(s('g', { class: `cell${on ? ' on' : ''}` }, s('path', { d: sector(pt, i * SPAN, (i + 1) * SPAN, 168, 220) }), s('text', { x, y: y + 1 }, name[0])), `月宿${name}${on ? '，月亮在這裡' : ''}`, () => ({ kicker: on ? (sure ? (day ? '這天的月亮住在這裡' : '你的月亮住在這裡') : '你的月亮大約在這裡（時間不明）') : `第 ${i + 1} 宿`, title: `${name}・${symbol}`, body: [text, h('p', { class: 'soft' }, `${sk}，主神是${deity}。主星是${A.lords[i % 9][0]}。`), h('p', { class: 'soft' }, `印度古書畫成：${symbol}。唐代《宿曜經》：形如${sutra}。近代常見的象徵：${modern}。`)] }))); });
   const ring = (cls, r1, r2, shift, name) => { for (let i = 0; i < 12; i++) { const a = i * 30 - shift, [x, y] = pt(a + 15, (r1 + r2) / 2), [x1, y1] = pt(a, r1), [x2, y2] = pt(a, r2); g.append(B.add(s('g', { class: `zone ${cls}` }, s('path', { d: sector(pt, a, a + 30, r1, r2) }), s('text', along(x, y), A.signs[i][0])), `${name}的${A.signs[i][0]}`, () => ({ kicker: `${name}的尺`, title: `${A.signs[i][0]}座`, body: [`${A.signs[i][1]}。`, shift ? '西洋從春分點開始量，跟著季節走。' : '印度從固定的星空開始量，跟著星星走。', h('p', { class: 'soft' }, `地軸緩慢擺動，兩個起點現在差了 ${ay.toFixed(1)} 度。`)] })), s('line', { x1, y1, x2, y2, class: 'cut' })); } };
   ring('west-r', 258, 296, ay, '西洋'); ring('india-r', 220, 258, 0, '印度');
   g.append(s('circle', { r: 164, class: 'ring' }));
@@ -289,10 +289,15 @@ export function yijing(A) {
   return layout(fig, B, lines);
 }
 
+/* ── 塔羅：設計者偉特自己寫的含義，和現代讀法並排 ── */
+export const waiteView = (W, sides) => h('details', { class: 'waite' }, h('summary', {}, '1910 年偉特原書怎麼寫'),
+  sides.map(([name, x]) => h('div', { class: 'gap-s' }, h('p', {}, h('strong', {}, `${name}　`), x.text), x.quote && h('p', { class: 'soft', lang: 'en' }, x.quote), h('p', { class: 'soft' }, x.note))),
+  h('p', { class: 'soft' }, W.source, h('a', { href: W.url, target: '_blank', rel: 'noopener noreferrer' }, '看原書')), h('p', { class: 'soft' }, '原書照當時的算命習慣寫，常有疾病、死亡、災難這類重話。它沒有被證實能預測事實，不是在預告你的事。'));
+
 /* ── 塔羅：攤開的牌 ── */
 export function tarot(A, suit, setSuit) {
   const B = board(), list = A.tarot.filter((c) => c.suit === suit), name = { 大: '大牌' };
-  const fig = h('div', { class: 'deck', role: 'group', 'aria-label': '塔羅牌' }, list.map((c) => B.add(h('button', { type: 'button', }, h('img', { src: c.image, alt: '', width: 220, height: 380, loading: 'lazy' }), h('span', {}, c.name)), c.name, () => ({ kicker: c.topic, title: c.name, body: [h('img', { class: 'tarot-big', src: c.image, alt: '', width: 220, height: 380 }), h('p', { class: 'soft' }, `畫面：${c.scene}`), line('正位　', c.upright), line('逆位　', c.reversed)] }))));
+  const fig = h('div', { class: 'deck', role: 'group', 'aria-label': '塔羅牌' }, list.map((c) => B.add(h('button', { type: 'button', }, h('img', { src: c.image, alt: '', width: 220, height: 380, loading: 'lazy' }), h('span', {}, c.name)), c.name, () => ({ kicker: c.topic, title: c.name, body: [h('img', { class: 'tarot-big', src: c.image, alt: '', width: 220, height: 380 }), h('p', { class: 'soft' }, `畫面：${c.scene}`), line('正位　', c.upright), line('逆位　', c.reversed), waiteView(A.waite, [['正位', c.waite.upright], ['逆位', c.waite.reversed]])] }))));
   B.show(0);
   return h('div', {}, h('div', { class: 'marks', role: 'group', 'aria-label': '選一組牌' }, ['大', '權杖', '聖杯', '寶劍', '錢幣'].map((x) => h('button', { type: 'button', 'aria-pressed': String(x === suit), onclick: () => setSuit(x) }, name[x] ?? x))), layout(fig, B));
 }

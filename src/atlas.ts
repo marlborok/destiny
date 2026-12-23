@@ -5,7 +5,7 @@ import { longitudes, signOf } from './astro.ts';
 import { STAGE, hexagrams } from './iching.ts';
 import { J, ayanamsa, meanNode, nakshatraOf, sidereal } from './jyotish.ts';
 import { M, mayaDay } from './maya.ts';
-import { deckCards } from './tarot.ts';
+import { deckCards, waiteSource } from './tarot.ts';
 
 const load = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const text = load('../rules/atlas.json'), cards = load('../rules/cards.json'), years = load('../rules/years.json');
@@ -21,7 +21,7 @@ export const atlas = {
   signs: cards.signs.map((s: string[]) => s.slice(0, 2)), planets: cards.planets, roles: cards.roles, aspects: cards.aspects,
   houses: years.houses.map((x: string[]) => x[1]), nakshatras: J.nakshatras, lords: J.lords,
   maya: { signs: M.signs, notes: M.notes, dreamspell: M.dreamspell, source: M.source },
-  hexagrams, stages: STAGE, tarot: deckCards,
+  hexagrams, stages: STAGE, tarot: deckCards, waite: waiteSource,
 };
 
 export const PHASES = ['新月', '眉月', '上弦月', '盈凸月', '滿月', '虧凸月', '下弦月', '殘月'];

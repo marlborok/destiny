@@ -42,3 +42,10 @@ test('角宿一（Chitra）附近是 Lahiri 的定錨：恆星黃經約 180 度'
   assert.ok(sidereal('太陽', new Date('2024-10-16T00:00:00Z')) < 180 && sidereal('太陽', new Date('2024-10-18T00:00:00Z')) > 180);
   assert.ok(jyotish({ utc: '2024-10-18T00:00:00Z', known: true }, 25, 121).bodies[0].sign === 6);
 });
+
+test('月宿的主神依《大集》97.4–5 的順序；古書形狀、《宿曜經》與近代象徵分開寫', () => {
+  assert.deepEqual(J.nakshatras.map((n) => n[3]).slice(0, 5), ['雙馬醫神', '死神閻摩', '火神阿耆尼', '創造神梵天', '月神蘇摩']);
+  assert.ok(J.nakshatras.every((n) => n.length === 7 && n.every(Boolean)));
+  const of = (name: string) => J.nakshatras.find((n) => n[0] === name)!;
+  assert.deepEqual([of('奎宿')[2], of('奎宿')[5], of('奎宿')[6]], ['鼓', '魚', '小艇']); assert.deepEqual([of('尾宿')[2], of('婁宿')[6]], ['獅尾', '馬頭']);
+});

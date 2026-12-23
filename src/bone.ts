@@ -16,5 +16,5 @@ export function bone(date: { year: number; month: number; day: number }, hour: n
     ['日', l.getName(), B.day[l.getDay() - 1]], ['時', `${'子丑寅卯辰巳午未申酉戌亥'[hour]}時`, B.hour[hour]],
   ] as [string, string, number][];
   const total = parts.reduce((a, p) => a + p[2], 0), [verse, plain] = B.verses[total];
-  return { parts: parts.map(([name, value, q]) => ({ name, value, weight: weigh(q) })), total: weigh(total), qian: total, verse, plain, notes: [...B.notes, ...(leap ? ['你生在閏月。這裡照該月的數字算，也有人算成下個月，結果會不同。'] : [])], source: B.source };
+  return { parts: parts.map(([name, value, q]) => ({ name, value, weight: weigh(q) })), total: weigh(total), qian: total, verse, plain, notes: [...B.notes, ...(year === '癸亥' ? ['癸亥年各版寫法不同：這裡用七錢，也有版本寫六錢，合計會少一錢，對到另一首詩。'] : []), ...(leap ? ['你生在閏月。這裡照該月的數字算，也有人算成下個月，結果會不同。'] : [])], source: B.source };
 }
