@@ -17,8 +17,8 @@
 "https://www.wisdomlib.org/hinduism/book/brihat-jataka-by-varahamihira-sanskrit-english/d/doc"
 ],
 "maya": [
-"〈每日生人的徵兆〉（猶加敦馬雅抄本）",
-"https://www.famsi.org/reports/96072/textsrc/section01.htm"
+"〈每日的徵兆〉（《考阿的奇蘭巴蘭書》，1789 年原書第 11–12 頁；連結是 1868 年抄本第 88–89 頁）",
+"https://colenda.library.upenn.edu/catalog/81431-p3kw57t75"
 ]
 },
 "later": {
@@ -26,7 +26,7 @@
 "mind": "原文是西元二世紀的希臘文，這裡引 1822 年 Ashmand 的英譯。托勒密看心性，看的是月亮、水星，以及和它們有關的行星；這裡只取其中星座的部分，沒有算行星的強弱。",
 "nak": "原文是六世紀左右的梵文，這裡用拉丁字母寫出讀音。書裡把二十七宿各寫半句，好壞都直說。二十七宿的象徵和主神，是另外的傳統。",
 "moon": "原文是六世紀左右的梵文，這裡用拉丁字母寫出讀音，並略過長相、體型和傷疤。同一章最後說：月亮、它所在的星座和那個星座的主星都有力，結果才會完整，否則要另外斟酌。這裡沒有算強弱。",
-"maya": "原文是西班牙人到來之後，用拉丁字母寫下的猶加敦馬雅文，由學者 David Bolles 校訂。校訂本沒有註明可以轉載，所以這裡不放原文，請點連結看；白話由本專案依他的字典翻譯，不確定的詞用「…」略過。它只看二十個日名，不看前面的數字。"
+"maya": "原文是西班牙人到來之後，用拉丁字母寫下的猶加敦馬雅文。先照 C. Hermann Berendt 1868 年的手抄本抄錄（賓州大學圖書館影像，標示在美國沒有著作權），再和 1789 年原書的影像本逐行核對，兩邊不同時照原書。斷詞與部分逗號由本專案整理，看不準的字標 [?]。開頭的數字是清單的順序，不是你的數字；它只看二十個日名。白話由本專案翻譯，對照過 Barrera Vásquez（Thompson 1950 年引用的部分）和 David Bolles 的譯文；讀法不同的地方寫在白話裡，不確定的詞沒有翻。還沒有請懂猶加敦馬雅文的專家看過。"
 },
 "sun": [
 [
@@ -335,104 +335,104 @@
 ],
 "maya": [
 [
-"",
-"樹是雞蛋花。愛玩、放縱，很不受拘束的人。",
+"Hoil Ymix yximi uah nicte v mut, nicte v che, nicte çoyem uinic ꜩucach v hach coil vinic;",
+"徵兆是玉米餅和雞蛋花，樹也是雞蛋花。放縱，很不受拘束的人。",
 "玩心是活力。先想好界線在哪裡。"
 ],
 [
-"",
-"樹是雞蛋花。很放縱，說話不正經，路走得不好。",
+"Vacil, Yk, ykob v mut, hach coo, yan yik, nicte v che, ꜩucach xan, hach ꜩuꜩuc uinic, lob v bel.",
+"徵兆是風，樹是雞蛋花。很放縱，很不受拘束，路走得不好。",
 "隨風走很自在。每隔一陣子，看看風把你帶到哪裡。"
 ],
 [
-"",
-"窮苦的人、獵人、平凡的人，路上沒有什麼。",
-"平凡的路也是路。你走過的，不需要別人來算有沒有。"
+"Vucil, Akbal, ah akbal v yala mut, ah numya, ah chembel uinic, maxbal v bel, ôꜩil xan;",
+"窮苦的人，平凡的人，沒有一技之長，也很可憐。",
+"平凡的路也是路。一技之長可以慢慢養，從一件小事開始。"
 ],
 [
-"",
-"徵兆是會唱歌的鳥。有技藝，聰明，懂得很多。",
+"Hunnil, Kaan, ah ꜩam ti ti càn, yx kokobta v cħicħil, chac ymix che v che, yx kan v mut kayum; …… Vaxac Kan, ah ꜩab ti can v yumil yxim, ayikal xan, ah menob, xkokobta mutil y. kan kayumob",
+"徵兆是小黃鸚鵡和會唱歌的鳥，樹是紅色的吉貝木棉；唱歌的人。清單最後又輪到這一天，再寫一次：玉米的主人，富有，也是有手藝的人。",
 "手藝要一直用才會在。把會的教給一個人。"
 ],
 [
-"",
-"徵兆是響尾蛇，心像火；路不好，是會殺人的人。",
+"Cail, Chicchan, ah ꜩab ti can v mut, yet man v che, habin v che, kak yol, lob v bel, ah cimsah vinic.",
+"徵兆是響尾蛇，樹是一種叫 habin 的樹。心像火；路不好，是會殺人的人。",
 "心裡的火可以取暖，也會燙人。先讓它慢下來。"
 ],
 [
-"",
+"Ôxil, Cymi, ah cui manab. Nunax[?] v mut, yet man v che, ah cimsah vinic, hach lob v bel xan.",
 "徵兆是貓頭鷹。會殺人，路很不好。",
 "古人怕這一天，今天的守日人卻說它是轉化。結束一件事，也可以是溫柔的。"
 ],
 [
-"",
-"徵兆是金剛鸚鵡，樹是可可，爪上有血。",
+"Cannil, Mannik, ah xop, ah yaxum, ah uiꜩ v mut, cacau v che yt. hach cacau, kikel yichac, lob ixã.",
+"徵兆是鸚鵡、羽毛漂亮的 yaxum 鳥，還有山；樹是可可，爪上有血，也不好。",
 "你有力量。用之前，看看手邊有誰。"
 ],
 [
-"",
-"喝醉的人；徵兆是狗，美洲豹的頭、狗的尾；話多，和人結怨，挑起爭端。",
+"hoil, Lamat, ah calan, ah cuꜩal pek v mut, balam v pol, pek yit, ah tá chi ach loe, ah sacach tħan, ah ꜩuꜩuc tħan, ah kuxlantanba, ah ocsah ya lae,",
+"喝醉的人；徵兆是一種狗（哪一種，學者說法不同），美洲豹的頭、狗的尾；話多、愛誇口，和人結怨，挑起爭端。",
 "話多的時候，留意哪一句是為了贏。"
 ],
 [
-"",
-"徵兆是鯊魚。富有，但會失去孩子和妻子。",
+"Vacil, Muluc, ah xoc v mut, chi mehen, chibil atan, cimcim palilob, cimcim atanob, ayikalob, ah cimzah och xan, ayikalob xan;",
+"徵兆是鯊魚，會咬孩子和妻子，孩子和妻子早逝（也有學者讀成會殺害他們）。富有。",
 "古時候孩子常早逝，所以才這樣寫，不是在預言你的家人。可以提醒自己：錢之外，也把時間留給家人。"
 ],
 [
-"",
-"不夠謹慎，也不明白道理，會挑起爭端。",
+"Vucil, Ôc, ah cen, ah culi v mut, yxkili v cħicħil, ah cal uah, ah ocen cab, ma cux ol, ohsah ya xan",
+"代表的鳥是小鸚鵡（也有學者說是喜鵲）。容易沒了力氣，不夠明理，也會挑起爭端。",
 "急著表態前，先問一句：我漏了什麼？"
 ],
 [
-"",
+"Vaxac, Chuen, ah men che, ah menlen sacal v mut, ah menob, hach ayikal, tulacal v bele hach uꜩ, tulacal bal bin v bete, ah cuxol xan;",
 "徵兆是木匠和織工。很富有，走的路都很好，什麼都做得成，也很明理。",
 "什麼都做得成，更要選。先做你最想留下的那件。"
 ],
 [
-"",
-"徵兆是山裡的鳥。富有，生來就是好人，非常好。",
+"bolon, eb, ah uiꜩ ɔiu u mut, ah mol can ayikal, ah mahan ayikal, v ꜩul ayikal, v mul tial v bal v ba, siol v ꜩul vinic, ma coci, hach uꜩ xan;",
+"徵兆是山裡的牛鸝鳥。富有；生來就是好人，不小氣，非常好。",
 "好人也可以說不。你的好，要留得久。"
 ],
 [
-"",
+"lahun been, ah kauil v mut, ah kuklis, ah numya, ah chembel uinic, oꜩil lae",
 "窮苦的人，平凡的人，可憐的人。",
 "這份抄本說它貧苦，今天的守日人卻說它有威信。起點不等於終點。"
 ],
 [
-"",
-"美洲豹，戰士，爪上有血，嘴上有血，會殺人。",
+"Buluc, Hyx, ah balam holcan, kikel ychi, kikel yicħac, baknal xan, hantah bak, ah cimsac vinic.",
+"美洲豹，戰士，嘴上有血，爪上有血，吃肉，會殺人。",
 "力量不必一直露出來。知道自己有，就夠了。"
 ],
 [
-"",
-"織布的人，非常好；說話快，說的是神聖的話。",
+"Lahca, Meen, ah ɔunacat, ah sacal ah menob, hach vꜩ lae, ah seb v tħanob, ah cilich tħanob xan.",
+"織布的人，非常好；說話快，說的是神聖的話。開頭還有一個稱呼，學者讀法不同：快樂的人，或書記。",
 "你的話有份量。說慢一點，別人才接得住。"
 ],
 [
-"",
-"徵兆是獵人的神。小偷、戰士、會殺人，路不好。",
+"Ôxlahun, Cib, sip v mut, ah ocol, ah ceehol, holcan, cimsah vinic xan, ma uꜩ a beli, lob xan",
+"徵兆是鹿神 Zip（也有學者讀成犯錯的人）。小偷、戰士、會殺人，路不好。",
 "想要的東西，用你能大方說出來的方法拿。"
 ],
 [
-"",
-"徵兆是啄木鳥。商人、旅人、治傷的人、木匠；很好，也很明理。",
+"Hun Caban, ah colomte v mut, ah siyam ꝑolom, ah tok yah, ah ɔac yah xan, uꜩ lae, cuxolal lae; menche xan, uꜩ;",
+"徵兆是啄木鳥。天生的商人，也是治傷的人、木匠；很好，也很明理。",
 "你會的很多，都和「走出去、把事情修好」有關。先修一件。"
 ],
 [
-"",
-"徵兆是一種叫 toh 的鳥。健康的人、治傷和退燒的人，也是戰士。",
+"Ca, Eɔnab, ah tok cħacuil, eɔnabil tok, tooh v mut, ah toh olal, tok yah, ɔac yah xan, holcan nix xan;",
+"徵兆是翠鴗，馬雅語叫 toh。健康的人；會用燧石放血退燒，也會治傷，也是戰士。",
 "你能切開問題，也能治好它。兩件都要做完。"
 ],
 [
-"",
-"徵兆是羽毛鳥，樹是可可。寫字畫畫的人，出身高貴。",
+"Oxil, Cauac, ah kukum v mut, amal v lubul v cuch habe kohanil v bel, kauil cacau v che, hach cacau, hach ɔibob, almehenobi;",
+"徵兆是羽毛鳥（有學者認為是綠咬鵑），樹是可可。每當這一天當上年首，路上有病痛。寫字畫畫的人，出身高貴。",
 "把看到的寫下來或畫下來，那是你的位置。"
 ],
 [
-"",
-"徵兆是鷹，會咬孩子。富有、明理，是戰士，也很好。",
-"你站得高，看得遠。對比你小的人，力道放輕。"
+"Cannil Ahau, ah cħuua cot v mut, chibil mehen, cim palilob, ayikal, cuxolal, holcan, uꜩ xan;",
+"徵兆是鷹，會咬孩子，孩子早逝（也有學者讀成會殺害孩子）。富有、明理，是戰士，也很好。",
+"古時候孩子常早逝，所以才這樣寫，不是在預言你的家人。你站得高，看得遠；對比你小的人，力道放輕。"
 ]
 ]
 }

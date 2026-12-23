@@ -53,8 +53,13 @@ test('十一宮都能讀：引文、白話與提醒齊全，漏寫的只有原�
 
 test('占星、印度、馬雅：每一格都有原文、白話與提醒，對到自己的星座、月宿與日名', () => {
   assert.deepEqual([O.sun, O.mind, O.nak, O.moon, O.maya].map((x) => x.length), [12, 3, 27, 12, 20]);
-  for (const row of O.maya) assert.equal(row[0], ''); // 馬雅文校訂本沒有註明可轉載，只放白話與連結
-  for (const list of [O.sun, O.mind, O.nak, O.moon, O.maya.map((x) => x.slice(1))]) for (const row of list) assert.ok(row.every(Boolean) && !row.join('').includes('undefined'));
+  // 馬雅原文：照 1868 年抄本的影像抄錄，每段開頭都有自己的日名，不沿用 Bolles 的校訂文字
+  ['Ymix', 'Yk', 'Akbal', 'Kaan', 'Chicchan', 'Cymi', 'Mannik', 'Lamat', 'Muluc', 'Ôc', 'Chuen', 'eb', 'been', 'Hyx', 'Meen', 'Cib', 'Caban', 'Eɔnab', 'Cauac', 'Ahau'].forEach((n, i) => assert.ok(O.maya[i][0].slice(0, 18).includes(n), n));
+  assert.match(O.books.maya[1], /library\.upenn\.edu/); assert.doesNotMatch(O.maya.map((x) => x[0]).join(), /nicte u che|numya, ah otzil/);
+  // 和 1789 年原書影像核對後改正的字，不要退回抄本的誤抄；只剩一個字看不準；沒請專家看過要照實寫
+  assert.match(O.maya[6][0], /ah xop,/); assert.match(O.maya[7][0], /chi ach loe/); assert.match(O.maya[17][0], /tok cħacuil/);
+  assert.equal(O.maya.map((x) => x[0]).join().split('[?]').length - 1, 1); assert.match(O.later.maya, /還沒有請懂猶加敦馬雅文的專家看過/);
+  for (const list of [O.sun, O.mind, O.nak, O.moon, O.maya]) for (const row of list) assert.ok(row.every(Boolean) && !row.join('').includes('undefined'));
   const P = portrait(p);
   assert.equal(P.classics.jyotish[0].title, `月宿在${P.jyotish.naks[0].name}`);
   assert.equal(P.classics.jyotish[0].quote, O.nak[P.jyotish.naks[0].index][1]);

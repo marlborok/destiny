@@ -30,6 +30,7 @@ npm run preview    # 預覽網站版，http://localhost:5180/destiny/
 - 程式庫：[astronomy-engine](https://github.com/cosinekitty/astronomy)、[tyme4ts](https://github.com/6tail/tyme4ts)，皆為 MIT 授權。
 - 牌面圖：1909 年萊德偉特塔羅，Pamela Colman Smith 繪，取自 Wikimedia Commons，標示公領域。
 - 五大人格題目：[IPIP](https://ipip.ori.org/)，公領域；繁體中文由 Sih-Ci Jhu 翻譯。
+- 馬雅原文：《考阿的奇蘭巴蘭書》，C. Hermann Berendt 1868 年手抄本，[賓州大學圖書館](https://colenda.library.upenn.edu/catalog/81431-p3kw57t75)數位影像，標示在美國沒有著作權；並和 1789 年原書的影像核對。白話是本專案翻的，還沒有專家看過。
 - 古籍引文的出處附在每一段旁邊。設計與查證的紀錄在 [PLAN.md](PLAN.md)。
 
 這裡的內容用來學習與反思，不是醫療、法律或財務建議。
