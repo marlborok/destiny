@@ -22,41 +22,41 @@
 ]
 },
 "later": {
-"sun": "原文是西元一世紀的拉丁詩，只說「生在這個星座下」，多半在講適合的手藝和興趣。拿太陽星座來讀個性，是後來才普及的做法。",
+"sun": "「…」是省略的地方。原文是西元一世紀的拉丁詩，只說「生在這個星座下」，多半在講適合的手藝和興趣。拿太陽星座來讀個性，是後來才普及的做法。",
 "mind": "原文是西元二世紀的希臘文，這裡引 1822 年 Ashmand 的英譯。托勒密看心性，看的是月亮、水星，以及和它們有關的行星；這裡只取其中星座的部分，沒有算行星的強弱。",
 "nak": "原文是六世紀左右的梵文，這裡用拉丁字母寫出讀音。書裡把二十七宿各寫半句，好壞都直說。二十七宿的象徵和主神，是另外的傳統。",
-"moon": "原文是六世紀左右的梵文，這裡用拉丁字母寫出讀音，並略過長相、體型和傷疤。同一章最後說：月亮、它所在的星座和那個星座的主星都有力，結果才會完整，否則要另外斟酌。這裡沒有算強弱。",
+"moon": "原文是六世紀左右的梵文，這裡用拉丁字母寫出讀音，並略過大部分的長相、體型和傷疤。同一章最後說：月亮、它所在的星座和那個星座的主星都有力，結果才會完整，否則要另外斟酌。這裡沒有算強弱。",
 "maya": "原文是西班牙人到來之後，用拉丁字母寫下的猶加敦馬雅文。先照 C. Hermann Berendt 1868 年的手抄本抄錄（賓州大學圖書館影像，標示在美國沒有著作權），再和 1789 年原書的影像本逐行核對，兩邊不同時照原書。斷詞與部分逗號由本專案整理，看不準的字標 [?]。開頭的數字是清單的順序，不是你的數字；它只看二十個日名。白話由本專案翻譯，對照過 Barrera Vásquez（Thompson 1950 年引用的部分）和 David Bolles 的譯文；讀法不同的地方寫在白話裡，不確定的詞沒有翻。還沒有請懂猶加敦馬雅文的專家看過。"
 },
 "sun": [
 [
 "exutusque novis rursum spem semper habebit … et dubia in trepido praecordia pectore finget seque sua semper cupientia vendere laude",
-"書裡從羊毛說起：剪掉了會再長，所以錢財有起有落，卻總是抱著新的希望。心裡容易不安，很想靠自己的本事得到稱讚。",
+"書裡從羊毛說起：剪掉了會再長，所以錢財有起有落，卻總是抱著新的希望。心裡忐忑不安，總想把自己推銷出去，換取稱讚。",
 "失去了還能重來，這是你的本錢。別把別人的稱讚當成唯一的量尺。"
 ],
 [
-"nec praemia laudis sed terrae tribuet partus … laudis amor tacitae; mentes et corpora tarda mole valent",
-"像耕田的牛：土地給的是收成，不是掌聲。喜歡安靜的肯定，身心沉穩，慢但有力。",
+"nec praemia laudis sed terrae tribuet partus … laudis amor tacitae; mentes et corpora tarda mole valent, habitatque puer sub fronte Cupido",
+"像耕田的牛：土地給的是收成，不是掌聲。喜歡安靜的肯定，身心沉重緩慢，卻有力。額頭裡住著愛神。",
 "照自己的步調走就好。偶爾也讓別人知道你做了什麼。"
 ],
 [
-"Mollius e Geminis studium est et mitior aetas … labor est etiam ipse voluptas … inveniunt et in astra vias",
-"興趣柔和，喜歡歌唱、音樂和言語，連工作也像享受。不愛打仗，卻能找到通往星空的路。",
+"Mollius e Geminis studium est et mitior aetas per varios cantus … labor est etiam ipse voluptas. arma procul lituosque volunt tristemque senectam, otia et aeternam peragunt in amore iuventam. inveniunt et in astra vias",
+"興趣柔和，日子溫和，喜歡各種歌唱，連工作也像享受。遠離武器和戰號，也不要悲傷的老年，在悠閒和愛情裡一直年輕。還能找到通往星空的路。",
 "把喜歡的事變成工作，是你的天賦。挑一兩樣走深一點。"
 ],
 [
-"ille tenax animi nullosque effusus in usus attribuit varios quaestus artemque lucrorum … ingenium sollers suaque in compendia pugnax",
-"抓得緊，不亂花，懂得各種做生意的方法，能把貨物送到遠方。頭腦靈活，會為自己的利益努力。",
+"ille tenax animi nullosque effusus in usus attribuit varios quaestus artemque lucrorum: merce peregrina fortunam ferre per urbes … dulcibus usuris aequo Iove tempora vendit … ingenium sollers suaque in compendia pugnax",
+"抓得緊，不亂花，懂得各種賺錢的方法，帶著外地的貨物到各城求財，也放貸收利息。頭腦靈活，會為自己的利益奮戰。",
 "守護是你的長處。也想想，哪些東西其實可以放手。"
 ],
 [
-"ille novas semper pugnas, nova bella ferarum apparat … ingenium ad subitas iras facilisque recessus aequale et puro sententia pectore simplex",
-"像獅子，總在準備下一場戰鬥。脾氣來得快，去得也快，心地坦白單純。",
+"ille novas semper pugnas, nova bella ferarum apparat, et spolio vivit pecorumque rapinis … ingenium ad subitas iras facilisque recessus aequale et puro sententia pectore simplex",
+"像獅子，總在準備和野獸的下一場戰鬥，靠戰利品和搶來的牲畜過活。脾氣來得快，去得也快，心地坦白單純。",
 "直接和坦白讓人信任你。生氣的那一刻，先等一下再說。"
 ],
 [
-"ad studium ducet mores et pectora doctis artibus instituet … causas viresque dabit perquirere rerum … teneros pudor impedit annos",
-"走向學問，想弄清楚事情的原因，會說話，也寫得快。年輕時太害羞，把很好的才能壓住了。",
+"ad studium ducet mores et pectora doctis artibus instituet … causas viresque dabit perquirere rerum. illa decus linguae faciet regnumque loquendi … hinc et scriptor erit velox … teneros pudor impedit annos",
+"走向學問，想弄清楚事情的原因和力量，很會說話，也寫得快。年輕時被害羞絆住。",
 "你看得細，也想得深。不用等到完美，就可以先開口。"
 ],
 [
@@ -65,45 +65,45 @@
 "你擅長幫別人衡量。輪到自己的事，也要敢做決定。"
 ],
 [
-"in bellum ardentis animos et Martia castra efficit … quin ipsa sub armis pax agitur … quodcumque pari studium producitur arte",
-"心像要上戰場一樣熱烈，連太平時也帶著武器，喜歡練習和戰鬥有關的本事。",
-"這股力氣用在專精一件事上最好。沒有敵人的時候，不必替自己找一個。"
+"in bellum ardentis animos et Martia castra efficit et multo gaudentem sanguine mentem nec praeda quam caede magis. quin ipsa sub armis pax agitur … quodcumque pari studium producitur arte",
+"心熱烈地想上戰場，喜歡流血，殺戮和搶奪一樣讓他高興。連太平時也帶著武器，喜歡練習和戰鬥有關的本事。",
+"原文寫得很重，可以當成提醒：這股力氣用在專精一件事上最好。沒有敵人的時候，不必替自己找一個。"
 ],
 [
-"quadrupedum omne genus positis domitare magistris … et nervos tribuit membris et acumina cordi et celeris motus nec delassabile pectus",
+"libet subiungere currus … quadrupedum omne genus positis domitare magistris … et nervos tribuit membris et acumina cordi et celeris motus nec delassabile pectus",
 "擅長駕車、馴馬，和動物相處。身體有力，心思敏銳，行動快，不容易累。",
 "你跑得遠，也跑得久。先看清楚要去哪裡，再出發。"
 ],
 [
-"scrutari caeca metalla, depositas et opes terrarum exurere venis … hinc et mobilitas rerum, mutataque saepe mens natat … melior iuncto sub pisce senecta est",
-"和火有關的手藝：採礦、冶煉、烘焙，把藏在地下的東西變成有用的。心意常常改變，晚年比較好。",
+"scrutari caeca metalla, depositas et opes terrarum exurere venis … hinc et mobilitas rerum, mutataque saepe mens natat … Veneri mixto cum crimine servit … pars prior, at … melior iuncto sub pisce senecta est",
+"和火有關的手藝：探尋礦藏，把藏在地裡的財富燒煉出來。事情多變，心意常常改變；前半生受情愛支配，還夾著罪過，晚年比較好。",
 "你能把粗糙的材料做成東西。前半段會變動，不必急著定下來。"
 ],
 [
 "cernere sub terris undas, inducere terris … mite genus dulcesque fluunt a sidere partus, pectora nec sordent; faciles in damna feruntur; nec dest nec superest census",
-"會找水、引水，也研究天空。性情溫和，心胸不小氣，容易花錢吃虧；錢不缺，也不會太多。",
+"能看出地下的水，把水引到地上。性情溫和，心胸不小氣，容易花錢吃虧；錢不缺，也不會太多。",
 "你願意給，這很可貴。給之前，先留好自己的那一份。"
 ],
 [
-"his erit in pontum studium, vitamque profundo credent … fecundum genus est natis et amica voluntas et celeres motus mutataque cuncta per aevum",
-"嚮往大海，懂得航行、星象和風向。待人友善，行動快，一生變化很多。",
+"his erit in pontum studium, vitamque profundo credent … bene noverit orbem fluminaque et portus, mundum ventosque … fecundum genus est natis et amica voluntas et celeres motus mutataque cuncta per aevum",
+"嚮往大海，把生命交給深水，熟悉河流、港口、天空和風。子女多，待人友善，行動快，一生樣樣都在變。",
 "變化多不是壞事。替自己留一個可以回來的港口。"
 ]
 ],
 "mind": [
 [
-"the tropical signs generally dispose the mind to enter much into political matters, rendering it eager to engage in public and turbulent affairs, fond of distinction … ingenious, acute, inquisitive, inventive",
-"喜歡參與公共和熱鬧的事，想要有所表現；聰明、好奇，常有新點子。",
+"the tropical signs generally dispose the mind to enter much into political matters, rendering it eager to engage in public and turbulent affairs, fond of distinction, and busy in theology; at the same time, ingenious, acute, inquisitive, inventive, speculative, and studious of astronomy and divination",
+"常參與政治，急著投入公共和動盪的事，喜歡出名，也忙於神學；同時聰明、敏銳、好問，常有新點子，愛思索，會研究天文和占卜。",
 "你適合開頭。開始之後，也想好誰來接手。"
 ],
 [
-"Fixed signs make the mind just, uncompromising, constant, firm of purpose, prudent, patient, industrious … mindful of injuries … contentious",
-"公正、不妥協、目標堅定，有耐心又勤勞；但會記得受過的傷，也容易爭執。",
+"Fixed signs make the mind just, uncompromising, constant, firm of purpose, prudent, patient, industrious, strict, chaste, mindful of injuries, steady in pursuing its object, contentious, desirous of honour, seditious, avaricious, and pertinacious",
+"公正、不妥協、目標堅定，謹慎、有耐心、勤勞、嚴格、守貞；但會記得受過的傷，好爭執，想要榮譽，也會煽動對立、貪財、固執。",
 "堅持是你的力量。隔一段時間問自己：這件事還值得堅持嗎？"
 ],
 [
-"Bicorporeal signs render the mind variable, versatile, not easy to be understood, volatile, and unsteady … amorous, wily, fond of music, careless, full of expedients, and regretful",
-"多變、多才，不容易被看懂，也不太穩定；喜歡音樂，辦法很多，但粗心，事後常後悔。",
+"Bicorporeal signs render the mind variable, versatile, not easy to be understood, volatile, and unsteady; inclined to duplicity, amorous, wily, fond of music, careless, full of expedients, and regretful",
+"多變、多才，不容易被看懂，浮動不穩；容易表裡不一，多情，有心機，喜歡音樂，粗心，辦法很多，事後常後悔。",
 "彈性讓你走得過去。重要的決定，先寫下理由，以後比較不會後悔。"
 ]
 ],
@@ -141,7 +141,7 @@
 [
 "3",
 "śaṭha garvitaḥ kṛtaghno hiṃsraḥ pāpaścaraudraṛkṣe",
-"狡猾、驕傲、不感恩，也兇狠。",
+"狡猾、驕傲、不感恩，兇狠，也作惡。",
 "原文寫得很重，可以當成提醒：情緒最強的時候，記得誰幫過你。"
 ],
 [
@@ -159,7 +159,7 @@
 [
 "5",
 "śaṭhaḥ sarva bhakṣa pāpaḥ kṛtaghnadhūrtaśca bhaujaṅge",
-"狡猾，什麼都吃，不感恩，會騙人。",
+"狡猾，什麼都吃，作惡，不感恩，會騙人。",
 "原文寫得很重，可以當成提醒：看得透別人時，更要說話算話。"
 ],
 [
@@ -182,8 +182,8 @@
 ],
 [
 "7",
-"utsāhī dhṛṣṭaḥ pānapo … taskaro haste",
-"有衝勁，大膽，愛喝酒，甚至會偷東西。",
+"utsāhī dhṛṣṭaḥ pānapo ghṛṇī taskaro haste",
+"有衝勁，大膽，愛喝酒，還會偷東西。中間的 ghṛṇī 一字，斷句不同，可以讀成「有同情心」，也可以讀成「沒有同情心」。",
 "你的手很巧，也很敢。先想清楚這件事該不該做。"
 ],
 [
@@ -273,63 +273,63 @@
 ],
 "moon": [
 [
-"kṣipraprasādo'ṭanaḥ … śūro'ṅganā vallabhaḥ … mānī sahotthāgrajaḥ",
-"氣消得快，喜歡到處走；勇敢，受女性喜愛；自尊心強，常是手足裡的老大。",
+"kṣipraprasādo'ṭanaḥ kāmī durbalajānurasthiradhanaḥ śūro'ṅganā vallabhaḥ sevājñaḥ … mānī sahotthāgrajaḥ … 'ticapalastoye atibhīruḥ kriye",
+"氣消得快，喜歡到處走，情慾強，膝蓋弱，錢財不穩；勇敢，受女性喜愛，懂得服侍人；自尊心強，是手足裡的老大；很浮躁，非常怕水。",
 "你恢復得快，別人未必。走之前，看看對方好了沒。"
 ],
 [
-"tyāgī kleśasahaḥ prabhuḥ … saubhāgyayuktaḥ kṣamī … sthirasuhṛn madhyāntya saukhyo gavi",
-"肯付出，吃得了苦，能作主；有福氣，能忍耐；朋友長久，中年以後越來越安樂。",
+"tyāgī kleśasahaḥ prabhuḥ … kanyāprajaḥ … pūrvairbandhu dhanātmajairvirahitaḥ saubhāgyayuktaḥ kṣamī dīptāgniḥ pramadāpriyaḥ sthirasuhṛn madhyāntya saukhyo gavi",
+"肯付出，吃得了苦，能作主；多生女兒，會和早先的親人、錢財、孩子分離；有福氣，能忍耐，胃口好，受女性喜愛；朋友長久，中年和晚年安樂。",
 "時間站在你這邊。能忍，也不代表每件事都該忍。"
 ],
 [
-"śāstravid dūtaḥ … paṭumatirhāsyeṅgitadyūtavit … priya vāk … gīta priyo nṛtyavit",
-"懂典籍，能當使者；頭腦靈活，會看人臉色，懂玩笑與賭戲；說話好聽，愛音樂，會跳舞。",
+"strīlolaḥ suratopacāra kuśalastāmrekṣaṇaḥ śāstravid dūtaḥ … paṭumatirhāsyeṅgitadyūtavit … priya vāk prabha kṣaṇarucirgīta priyo nṛtyavit klībairyāti ratiṃ",
+"迷戀女性，擅長情愛；懂典籍，能當使者；頭腦靈活，懂玩笑、看人神色，也懂賭戲；說話好聽，貪吃，愛音樂，會跳舞，喜歡和閹人作伴。",
 "你能在人和人之間傳話。別忘了說出自己的那一句。"
 ],
 [
-"satsuhṛd daivajñaḥ pracurālayakṣayadhanaiḥ saṃyujyate candravat … suhṛd vatsalastoyodyānarataḥ",
-"有好朋友，懂命理；家產與錢財像月亮，有圓有缺；疼愛朋友，喜歡水邊和園子。",
+"strīnirjjitaḥ satsuhṛd daivajñaḥ pracurālayakṣayadhanaiḥ saṃyujyate candravat … suhṛd vatsalastoyodyānarataḥ",
+"聽女性的話，有好朋友，懂占星；家產多，錢財像月亮，有圓有缺；疼愛朋友，喜歡水邊和園子。",
 "心情和錢都有圓缺。圓的時候先存一點，留給缺的時候。"
 ],
 [
-"kupyatyakārye ciram … tyāgavān vikrāntaḥ sthiradhīḥ sugarvitamanā māturvidheyo'rka bhe",
-"會為小事氣很久；肯付出，勇敢，心志堅定，很有傲氣，聽母親的話。",
+"'lpātmajaḥ strīdveṣī priyamāṃsakānananagaḥ kupyatyakārye ciram kṣuttṛṣṇodaradanta mānasarujā sampīḍitastyāgavān vikrāntaḥ sthiradhīḥ sugarvitamanā māturvidheyo'rka bhe",
+"孩子少，厭惡女性，喜歡肉食、森林和山；會為不值得的事氣很久；常受飢渴、腸胃、牙齒和心病所苦；肯付出，勇敢，心志堅定，很有傲氣，聽母親的話。",
 "你撐得起場面。小事讓它小，力氣留給大事。"
 ],
 [
-"ślakṣṇaḥ satyarataḥ kalāsu nipuṇaḥ śāstrārthavid dhārmikaḥ … paradeśagaḥ priyavacāḥ",
-"溫和，喜愛真實，擅長技藝，懂典籍，守正道；會到外地去，說話好聽。",
+"sukhī ślakṣṇaḥ satyarataḥ kalāsu nipuṇaḥ śāstrārthavid dhārmikaḥ medhāvī suratapriyaḥ paragṛhairvittaiśca saṃyujyate kanyāyāṃ paradeśagaḥ priyavacāḥ kanyā prajo'lpātmajaḥ",
+"安樂，溫和，喜愛真實，擅長技藝，懂典籍，守正道，聰明，喜好情愛；會享有別人的房子和錢財；到外地去，說話好聽；女兒多，兒子少。",
 "你的細心是本事。對自己，也用同樣溫和的語氣。"
 ],
 [
-"devabrāhmaṇasādhupūjanarataḥ prājñaḥ śuciḥ … krayavikrayeṣukuśalo … bandhūnām upakārakṛd viruṣitastyaktastu taiḥ",
-"敬重神和賢人，有智慧，潔淨；擅長買賣；幫助親人，卻可能被他們埋怨、疏遠。",
+"devabrāhmaṇasādhupūjanarataḥ prājñaḥ śuciḥ strījitaḥ … krayavikrayeṣukuśalo … saruk bandhūnām upakārakṛd viruṣitastyaktastu taiḥ",
+"敬重神、婆羅門和賢人，有智慧，潔淨，聽女性的話；擅長買賣；多病；幫助親人，卻被他們責罵、拋棄。",
 "幫忙前先說好做到哪裡，比較不會好心換來委屈。"
 ],
 [
 "janaka guru viyuktaḥ śaiśave vyādhitaśca … narapatikulapūjyaḥ piṅgalaḥ krūraceṣṭo … channa pāpo'lijātaḥ",
-"小時候和父親或老師分開，身體弱；後來受王室敬重；作風強硬，心裡藏著不好的念頭。",
-"你把很多事藏在心裡。找一個安全的地方，把它說出來。"
+"小時候和父親、老師分開，多病；後來受王室敬重；行為殘忍，暗中作惡。",
+"原文寫得很重，可以當成提醒：藏在心裡的事，找一個安全的地方說出來。"
 ],
 [
-"pitṛdhanastyāgī kavirvīryavān vaktā … karmodyataḥ śilpavit … na balāt samaiti ca vaśaṃ sāmnaika sādhyo'śvajaḥ",
-"得到父親的財，肯付出，能寫詩，會說話；做事積極，懂手藝；硬逼沒有用，好好說才聽。",
+"pitṛdhanastyāgī kavirvīryavān vaktā … karmodyataḥ śilpavit … prāgalbhyavān dharmavid bandhudviṭ na balāt samaiti ca vaśaṃ sāmnaika sādhyo'śvajaḥ",
+"得到父親的財，肯付出，能寫詩，強健，會說話；做事積極，懂手藝；有膽識，明白正道，和親族不合；硬逼沒有用，好好說才聽。",
 "你知道自己不吃硬的那一套。別人也一樣，好好說。"
 ],
 [
-"nityaṃ lālayati svadāra tanayān … gṛhītavacanaḥ saubhāgyayukto'lasaḥ … satvādhikaḥ kāvyakṛl lubdho",
-"疼愛伴侶和孩子；聽得進話，有福氣，但有點懶；意志強，能寫詩，也貪心。",
-"你撐得住很多事。休息不是懶，把它排進去。"
+"nityaṃ lālayati svadāra tanayān dharmadhvajo … gṛhītavacanaḥ saubhāgyayukto'lasaḥ … satvādhikaḥ kāvyakṛl lubdho'gamyajarāṅganāsu nirataḥ santyakta lajjo'ghṛṇaḥ",
+"疼愛妻子和孩子，卻假裝有德；聽得進話，有福氣，懶；意志強，能寫詩；貪心，迷戀不該親近的年長女性，不知羞恥，沒有同情心。",
+"原文寫得很重，可以當成提醒：表面做到的，也要心裡做到。累了就休息，不必假裝。"
 ],
 [
 "paravanitārthapāpanirataḥ kṣayavṛddhiyutaḥ priyakusumānulepanasuhṛd ghaṭajo'dhvasahaḥ",
-"會貪戀別人的伴侶和錢；運勢有起有落；喜歡花、香料和朋友；走得了遠路。",
+"貪戀別人的伴侶和錢財，也作惡；運勢有起有落；喜歡花、香料和朋友；走得了遠路。",
 "起落是你的節奏。起的時候別太滿，落的時候別停下。"
 ],
 [
-"abhibhavati sapatnān strījitaścārudṛṣṭirdyutinidhi-dhanabhogīpaṇḍitaścāntyarāśau",
-"能勝過對手，聽伴侶的話，眼睛美，享有財富，有學問。",
+"jalaparadhanabhoktādāra vāso'nuraktaḥ … abhibhavati sapatnān strījitaścārudṛṣṭirdyutinidhi-dhanabhogīpaṇḍitaścāntyarāśau",
+"享用水裡來的財和別人的財，喜愛妻子和衣服；能勝過對手，聽女性的話，眼睛美，有光采，享有寶藏和錢財，有學問。",
 "你柔軟，也有力量。答應別人之前，先問自己想不想。"
 ]
 ],

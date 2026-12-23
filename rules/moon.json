@@ -34,7 +34,7 @@
   "quotes": [
     { "title": "潮水跟著月亮", "book": "王充《論衡・書虛篇》", "url": "https://zh.wikisource.org/zh-hant/%E8%AB%96%E8%A1%A1/16", "quote": "濤之起也，隨月盛衰，小大滿損不齊同。", "plain": "潮水的起落跟著月亮的盈虧，大小各有不同。王充用這一點反駁「大潮是伍子胥在發怒」的傳說。" },
     { "title": "萬物跟著月亮", "book": "托勒密《四書》第一卷第二章", "url": "https://www.gutenberg.org/ebooks/70850", "lang": "en", "quote": "the tides of the sea are ruled by her risings and settings; and plants and animals are expanded or collapsed, if not entirely at least partially, as she waxes or wanes", "plain": "海潮跟著月亮升落；植物和動物也多少隨著月亮盈虧而脹縮。前半句後來得到證實，後半句沒有。" },
-    { "title": "氣血跟著月亮", "book": "《素問・八正神明論》", "url": "https://zh.wikisource.org/zh-hant/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E5%85%AB%E5%8D%B7", "quote": "月始生，則血氣始精，衛氣始行；月郭滿，則血氣實，肌肉堅；月郭空，則肌肉減，經絡虛，衛氣去，形獨居。", "plain": "月亮初生，氣血開始充實；月圓，氣血飽滿；月亮看不見時，氣血較虛。這段是在談什麼時候適合針刺，對每個人都一樣，不看生日。" }
+    { "title": "氣血跟著月亮", "book": "《素問・八正神明論》", "url": "https://zh.wikisource.org/zh-hant/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E5%85%AB%E5%8D%B7", "quote": "月始生，則血氣始精，衛氣始行；月郭滿，則血氣實，肌肉堅；月郭空，則肌肉減，經絡虛，衛氣去，形獨居。", "plain": "月亮初生，血氣開始充實，護衛身體的「衛氣」開始運行；月圓，血氣飽滿，肌肉結實；月亮看不見時，肌肉消減，經絡空虛，衛氣離開，只剩形體。這段是在談什麼時候適合針刺，對每個人都一樣，不看生日。" }
   ],
   "without": "八字的月份看節氣，不看月亮，所以「水」是五行，不是潮汐。馬雅的 260 日曆也不看月亮。",
   "kinds": [

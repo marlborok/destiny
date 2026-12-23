@@ -76,3 +76,11 @@ test('時間不明：會變動的月宿與星座都列出，並說明只有一�
     if (P.jyotish.naks.length > 1) assert.ok(P.classics.jyotish.slice(0, P.jyotish.naks.length).every((c) => c.later.startsWith('沒有出生時間')));
   }
 });
+
+test('白話逐段對讀過：月令各有自己的翻譯，不好聽的原文沒有被略掉', () => {
+  for (const [s, rows] of Object.entries(C.months)) for (const [q, uses, plain] of rows) { assert.ok(plain && plain.endsWith('。'), s + q); for (const u of uses) assert.ok(plain.includes(u), `${s} ${q} ${u}`); }
+  assert.match(C.stems['癸'][1], /辰（龍）/); assert.match(C.stars['太陰'][1], /凶險/); assert.match(C.stars['巨門'][0], /面是背非/);
+  assert.match(C.palaces['財帛'].lines['廉貞破軍'][1], /極貧窮/); assert.match(C.palaces['官祿'].lines['武曲貪狼'][1], /貪污/);
+  assert.match(O.sun[7][0], /gaudentem sanguine/); assert.match(O.sun[7][1], /流血/); assert.match(O.sun[11][1], /子女多/);
+  assert.match(O.moon[9][0], /santyakta lajjo/); assert.match(O.moon[9][1], /不知羞恥/); assert.match(O.mind[2][0], /duplicity/);
+});

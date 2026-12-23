@@ -6,7 +6,7 @@ import { BRANCHES, palaceTitle, starsOf, type Ziwei } from './ziwei.ts';
 
 export const C: {
   books: Record<'stem' | 'month' | 'star' | 'palace', [string, string]>; edition: string; later: Record<'stem' | 'month' | 'star', string>;
-  stems: Record<string, [string, string, string]>; months: Record<string, [string, string][]>; monthNotes: Record<string, string>;
+  stems: Record<string, [string, string, string]>; months: Record<string, [string, string, string][]>; monthNotes: Record<string, string>;
   why: Record<string, Record<string, string>>; roles: Record<string, string>; stars: Record<string, [string, string, string[], string, string]>; place: Record<string, Record<string, string>>;
   palaces: Record<string, { ask: string; now: string; heed: Record<string, string>; lines: Record<string, [[string, string][], string, string]> }>;
 } = JSON.parse(readFileSync(new URL('../rules/classics.json', import.meta.url), 'utf8'));
@@ -19,7 +19,7 @@ const MONTHS = '正 二 三 四 五 六 七 八 九 十 十一 十二'.split(' '
 const list = (a: string[]) => a.join('、');
 
 function monthClassic(pillars: string[], sure: boolean): Classic {
-  const day = pillars[2][0], i = (BRANCHES.indexOf(pillars[1][1]) + 10) % 12, [quote, uses] = C.months[day][i];
+  const day = pillars[2][0], i = (BRANCHES.indexOf(pillars[1][1]) + 10) % 12, [quote, uses, said] = C.months[day][i];
   const open = pillars.filter((_, k) => k !== 2).map((p) => p[0]), hidden = pillars.flatMap((p) => EarthBranch.fromName(p[1]).getHideHeavenStems().map((x) => x.getName()));
   const role = (u: string) => C.roles[groupOf(day, u)];
   const found = [...uses].map((u) => ({ name: `${u}${el(u)}`, state: open.includes(u) ? '在天干' : hidden.includes(u) ? '藏在地支' : '沒有', note: `${C.why[el(day)][el(u)]}。換成生活，是${role(u)}` }));
@@ -28,7 +28,7 @@ function monthClassic(pillars: string[], sure: boolean): Classic {
     + (gone.length ? `另外，${list(gone)}沒有出現，可以多留意。` : '');
   return {
     id: 'month', title: `${day}${el(day)}生在${MONTHS[i]}月`, book: C.books.month[0], url: C.books.month[1], quote, about: '', found, heed,
-    plain: `${el(day)}在不同季節需要的東西不一樣。${MONTHS[i]}月的${day}${el(day)}，書裡${uses.length > 1 ? '依序' : ''}看重${list(found.map((f) => f.name))}。`,
+    plain: said,
     later: [C.later.month, C.monthNotes[day + pillars[1][1]], pillars.length < 4 && '沒有出生時間，少看了時柱，「沒有」的部分可能其實有。', !sure && '當天正好換節氣，月份可能要換一個，這段也會跟著變。'].filter(Boolean).join(''),
   };
 }
