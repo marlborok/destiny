@@ -1,0 +1,4 @@
+{
+  "calendar": { "yearBoundary": "lichun", "dayBoundary": "23:00", "trueSolarTime": false },
+  "bazi": { "dominantShare": 0.35, "monthBranchWeight": 2 }
+}

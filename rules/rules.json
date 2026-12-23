@@ -1,0 +1,14 @@
+{
+  "bazi": [
+    {"ruleId": "BZ-001", "group": "peer", "when": "dominant", "theme": "autonomy", "pole": 1},
+    {"ruleId": "BZ-002", "group": "peer", "when": "missing", "theme": "autonomy", "pole": -1},
+    {"ruleId": "BZ-003", "group": "output", "when": "dominant", "theme": "expression", "pole": 1},
+    {"ruleId": "BZ-004", "group": "output", "when": "missing", "theme": "expression", "pole": -1},
+    {"ruleId": "BZ-005", "group": "wealth", "when": "dominant", "theme": "resource", "pole": 1},
+    {"ruleId": "BZ-006", "group": "wealth", "when": "missing", "theme": "resource", "pole": -1},
+    {"ruleId": "BZ-007", "group": "officer", "when": "dominant", "theme": "responsibility", "pole": 1},
+    {"ruleId": "BZ-008", "group": "officer", "when": "missing", "theme": "responsibility", "pole": -1},
+    {"ruleId": "BZ-009", "group": "resource", "when": "dominant", "theme": "learning", "pole": 1},
+    {"ruleId": "BZ-010", "group": "resource", "when": "missing", "theme": "learning", "pole": -1}
+  ]
+}

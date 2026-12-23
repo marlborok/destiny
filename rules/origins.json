@@ -1,0 +1,438 @@
+{
+"books": {
+"sun": [
+"馬尼利烏斯《天文》卷四",
+"https://www.thelatinlibrary.com/manilius4.html"
+],
+"mind": [
+"托勒密《四書》第三卷第十八章",
+"https://www.gutenberg.org/ebooks/70850"
+],
+"nak": [
+"伐羅訶密希羅《廣本生》第十六章",
+"https://www.wisdomlib.org/hinduism/book/brihat-jataka-by-varahamihira-sanskrit-english/d/doc"
+],
+"moon": [
+"伐羅訶密希羅《廣本生》第十七章",
+"https://www.wisdomlib.org/hinduism/book/brihat-jataka-by-varahamihira-sanskrit-english/d/doc"
+],
+"maya": [
+"〈每日生人的徵兆〉（猶加敦馬雅抄本）",
+"https://www.famsi.org/reports/96072/textsrc/section01.htm"
+]
+},
+"later": {
+"sun": "原文是西元一世紀的拉丁詩，只說「生在這個星座下」，多半在講適合的手藝和興趣。拿太陽星座來讀個性，是後來才普及的做法。",
+"mind": "原文是西元二世紀的希臘文，這裡引 1822 年 Ashmand 的英譯。托勒密看心性，看的是月亮、水星，以及和它們有關的行星；這裡只取其中星座的部分，沒有算行星的強弱。",
+"nak": "原文是六世紀左右的梵文，這裡用拉丁字母寫出讀音。書裡把二十七宿各寫半句，好壞都直說。二十七宿的象徵和主神，是另外的傳統。",
+"moon": "原文是六世紀左右的梵文，這裡用拉丁字母寫出讀音，並略過長相、體型和傷疤。同一章最後說：月亮、它所在的星座和那個星座的主星都有力，結果才會完整，否則要另外斟酌。這裡沒有算強弱。",
+"maya": "原文是西班牙人到來之後，用拉丁字母寫下的猶加敦馬雅文，由學者 David Bolles 校訂。校訂本沒有註明可以轉載，所以這裡不放原文，請點連結看；白話由本專案依他的字典翻譯，不確定的詞用「…」略過。它只看二十個日名，不看前面的數字。"
+},
+"sun": [
+[
+"exutusque novis rursum spem semper habebit … et dubia in trepido praecordia pectore finget seque sua semper cupientia vendere laude",
+"書裡從羊毛說起：剪掉了會再長，所以錢財有起有落，卻總是抱著新的希望。心裡容易不安，很想靠自己的本事得到稱讚。",
+"失去了還能重來，這是你的本錢。別把別人的稱讚當成唯一的量尺。"
+],
+[
+"nec praemia laudis sed terrae tribuet partus … laudis amor tacitae; mentes et corpora tarda mole valent",
+"像耕田的牛：土地給的是收成，不是掌聲。喜歡安靜的肯定，身心沉穩，慢但有力。",
+"照自己的步調走就好。偶爾也讓別人知道你做了什麼。"
+],
+[
+"Mollius e Geminis studium est et mitior aetas … labor est etiam ipse voluptas … inveniunt et in astra vias",
+"興趣柔和，喜歡歌唱、音樂和言語，連工作也像享受。不愛打仗，卻能找到通往星空的路。",
+"把喜歡的事變成工作，是你的天賦。挑一兩樣走深一點。"
+],
+[
+"ille tenax animi nullosque effusus in usus attribuit varios quaestus artemque lucrorum … ingenium sollers suaque in compendia pugnax",
+"抓得緊，不亂花，懂得各種做生意的方法，能把貨物送到遠方。頭腦靈活，會為自己的利益努力。",
+"守護是你的長處。也想想，哪些東西其實可以放手。"
+],
+[
+"ille novas semper pugnas, nova bella ferarum apparat … ingenium ad subitas iras facilisque recessus aequale et puro sententia pectore simplex",
+"像獅子，總在準備下一場戰鬥。脾氣來得快，去得也快，心地坦白單純。",
+"直接和坦白讓人信任你。生氣的那一刻，先等一下再說。"
+],
+[
+"ad studium ducet mores et pectora doctis artibus instituet … causas viresque dabit perquirere rerum … teneros pudor impedit annos",
+"走向學問，想弄清楚事情的原因，會說話，也寫得快。年輕時太害羞，把很好的才能壓住了。",
+"你看得細，也想得深。不用等到完美，就可以先開口。"
+],
+[
+"mensurae tribuent usus ac pondera rerum … hic etiam legum tabulas et condita iura noverit … in ambiguo fuerit quodcumque locatum et rectoris egens, diriment examina Librae",
+"懂得度量與輕重，也懂法律。遇到說不清、需要人裁決的事，由天秤來分辨。",
+"你擅長幫別人衡量。輪到自己的事，也要敢做決定。"
+],
+[
+"in bellum ardentis animos et Martia castra efficit … quin ipsa sub armis pax agitur … quodcumque pari studium producitur arte",
+"心像要上戰場一樣熱烈，連太平時也帶著武器，喜歡練習和戰鬥有關的本事。",
+"這股力氣用在專精一件事上最好。沒有敵人的時候，不必替自己找一個。"
+],
+[
+"quadrupedum omne genus positis domitare magistris … et nervos tribuit membris et acumina cordi et celeris motus nec delassabile pectus",
+"擅長駕車、馴馬，和動物相處。身體有力，心思敏銳，行動快，不容易累。",
+"你跑得遠，也跑得久。先看清楚要去哪裡，再出發。"
+],
+[
+"scrutari caeca metalla, depositas et opes terrarum exurere venis … hinc et mobilitas rerum, mutataque saepe mens natat … melior iuncto sub pisce senecta est",
+"和火有關的手藝：採礦、冶煉、烘焙，把藏在地下的東西變成有用的。心意常常改變，晚年比較好。",
+"你能把粗糙的材料做成東西。前半段會變動，不必急著定下來。"
+],
+[
+"cernere sub terris undas, inducere terris … mite genus dulcesque fluunt a sidere partus, pectora nec sordent; faciles in damna feruntur; nec dest nec superest census",
+"會找水、引水，也研究天空。性情溫和，心胸不小氣，容易花錢吃虧；錢不缺，也不會太多。",
+"你願意給，這很可貴。給之前，先留好自己的那一份。"
+],
+[
+"his erit in pontum studium, vitamque profundo credent … fecundum genus est natis et amica voluntas et celeres motus mutataque cuncta per aevum",
+"嚮往大海，懂得航行、星象和風向。待人友善，行動快，一生變化很多。",
+"變化多不是壞事。替自己留一個可以回來的港口。"
+]
+],
+"mind": [
+[
+"the tropical signs generally dispose the mind to enter much into political matters, rendering it eager to engage in public and turbulent affairs, fond of distinction … ingenious, acute, inquisitive, inventive",
+"喜歡參與公共和熱鬧的事，想要有所表現；聰明、好奇，常有新點子。",
+"你適合開頭。開始之後，也想好誰來接手。"
+],
+[
+"Fixed signs make the mind just, uncompromising, constant, firm of purpose, prudent, patient, industrious … mindful of injuries … contentious",
+"公正、不妥協、目標堅定，有耐心又勤勞；但會記得受過的傷，也容易爭執。",
+"堅持是你的力量。隔一段時間問自己：這件事還值得堅持嗎？"
+],
+[
+"Bicorporeal signs render the mind variable, versatile, not easy to be understood, volatile, and unsteady … amorous, wily, fond of music, careless, full of expedients, and regretful",
+"多變、多才，不容易被看懂，也不太穩定；喜歡音樂，辦法很多，但粗心，事後常後悔。",
+"彈性讓你走得過去。重要的決定，先寫下理由，以後比較不會後悔。"
+]
+],
+"nak": [
+[
+"1",
+"priyabhūṣaṇaḥ surūpaḥ subhago dakṣo'śvinīṣu matimāṃśca",
+"喜歡打扮，長得好，受人喜歡，能幹又聰明。",
+"別人容易喜歡你。把這份好感用在真正想做的事上。"
+],
+[
+"1",
+"kṛtaniścaya satyārug dakṣaḥ sukhitaśca bharaṇīṣu",
+"決定了就做，誠實、健康、能幹，也快樂。",
+"說到做到是你的底氣。決定之前，多給自己一點時間。"
+],
+[
+"2",
+"bahubhuk paradāraratastejasvī kṛttikāsu vikhyātaḥ",
+"胃口大，會貪戀別人的伴侶，有光采，也有名氣。",
+"你想要的很多。先分清楚，哪些真的屬於你。"
+],
+[
+"2",
+"rohiṇyāṃ satya śuciḥ priyaṃvadaḥ sthira matiḥ surūpaśca",
+"誠實、潔淨，說話好聽，心志穩定，長得好。",
+"你的穩定讓人安心。真心話也可以說得直接一點。"
+],
+[
+"3",
+"capalaścaturo bhīruḥ paṭurutsāhī dhanī mṛge bhogī",
+"靜不下來，機靈、能幹、有熱勁，但膽子小；富有，也懂享受。",
+"好奇會帶你走很遠。害怕的時候，先走一小步。"
+],
+[
+"3",
+"śaṭha garvitaḥ kṛtaghno hiṃsraḥ pāpaścaraudraṛkṣe",
+"狡猾、驕傲、不感恩，也兇狠。",
+"原文寫得很重，可以當成提醒：情緒最強的時候，記得誰幫過你。"
+],
+[
+"4",
+"dāntaḥ sukhī suśīlo durmedhārogabhāk pipāsuśca … alpena ca saṃtuṣṭaḥ",
+"能自制，快樂，性情好；但想事情慢、多病、容易口渴。一點點就滿足。",
+"知足是難得的本事。身體的小毛病，別拖著不管。"
+],
+[
+"5",
+"śāntātmā subhagaḥ paṇḍito dhanī dharmasaṃsṛtaḥ puṣye",
+"心裡平靜，受人喜歡，有學問，富有，守正道。",
+"你能讓身邊的人安定。也留一點照顧給自己。"
+],
+[
+"5",
+"śaṭhaḥ sarva bhakṣa pāpaḥ kṛtaghnadhūrtaśca bhaujaṅge",
+"狡猾，什麼都吃，不感恩，會騙人。",
+"原文寫得很重，可以當成提醒：看得透別人時，更要說話算話。"
+],
+[
+"6",
+"bahubhṛtyadhano bhogī sura pitṛ bhakto mahodyamaḥ pitrye",
+"幫手和財富都多，懂享受，敬重神和祖先，做事很努力。",
+"你記得自己從哪裡來。接下來，換你決定要傳下什麼。"
+],
+[
+"6",
+"priya vāg dātādyutimān aṭano nṛpa sevako bhāgye",
+"說話好聽，大方，有光采，喜歡到處走，為君王做事。",
+"你適合和人合作。大方之餘，也記得自己的界線。"
+],
+[
+"7",
+"subhago vidyāptadhano bhogī sukhabhāk dvitīyaphālgunyām",
+"受人喜歡，靠學問得到財富，懂享受，快樂。",
+"學到的東西會養活你，值得一直學。"
+],
+[
+"7",
+"utsāhī dhṛṣṭaḥ pānapo … taskaro haste",
+"有衝勁，大膽，愛喝酒，甚至會偷東西。",
+"你的手很巧，也很敢。先想清楚這件事該不該做。"
+],
+[
+"8",
+"citrāmbara mālyadharaḥ sulocanāṅgaśca bhavati citrāyām",
+"穿鮮豔的衣服，戴花環，眼睛和身形都美。",
+"你有眼光。美之外，也讓人看見你在想什麼。"
+],
+[
+"8",
+"dānto vaṇik kṛpāluḥ priya vāg dharmāśritaḥ svātau",
+"能自制，會做生意，有同情心，說話好聽，守正道。",
+"做得成生意，又不失善意，這是你的平衡。"
+],
+[
+"9",
+"īrṣyurlubdho dyutimān vacanapaṭuḥ kalahakṛd viśākhāsu",
+"容易嫉妒，也貪心；有光采，會說話，常引起爭吵。",
+"會說話是雙面的。開口前，先想你要的是贏，還是把事情辦好。"
+],
+[
+"9",
+"āḍhyo videśa vāsī kṣudhāluraṭano'nurādhāsu",
+"富有，住在外地，容易餓，喜歡到處走。",
+"離開家鄉對你可能是好事。走到哪裡，都先把吃睡顧好。"
+],
+[
+"10",
+"jyeṣṭhāsu na bahumitraḥ saṃtuṣṭo dharmakṛt pracurakopaḥ",
+"朋友不多，知足，守正道，但脾氣大。",
+"朋友少而真就夠了。發脾氣之後，記得回頭說一聲。"
+],
+[
+"10",
+"mūle mānī dhanavān sukhī na hiṃsraḥ sthiro bhogī",
+"自尊心強，富有、快樂，不傷害別人，穩定，懂享受。",
+"你有自己的根。需要幫忙時開口，不會減少你的份量。"
+],
+[
+"11",
+"iṣṭānandakalatro mānī dṛḍhasauhṛdaśca jaladaive",
+"有讓人歡喜的伴侶，自尊心強，友情堅定。",
+"你對朋友很忠誠。自尊心受傷時，也給對方解釋的機會。"
+],
+[
+"11",
+"vaiśve vinītadhārmika bahumitra kṛtajña subhagaśca",
+"謙和有教養，守正道，朋友多，懂得感恩，受人喜歡。",
+"記得別人的好，是你最穩的人緣。別人虧欠你時，也可以說。"
+],
+[
+"12",
+"śrīmāñ chravaṇe śrutavān udāradāro dhanānvitaḥ khyātaḥ",
+"有福氣，有學問，伴侶品格好，富有，也有名。",
+"你靠聽和學累積。多聽一種聲音，會看得更完整。"
+],
+[
+"12",
+"dātāḍhyaḥ śūro gīta priyo dhaniṣṭhāsu dhana lubdhaḥ",
+"大方、富有、勇敢，喜歡音樂，但也貪財。",
+"給得出去，也想要更多，兩個都是你。先想好「夠了」是多少。"
+],
+[
+"13",
+"sphuṭavāg vyasanī ripuhā sāhasikaḥ śatabhiṣaji durgrāhyaḥ",
+"說話直接，容易沉迷，能勝過對手，敢冒險，不容易捉摸。",
+"你習慣自己處理。讓一個信任的人知道你在忙什麼。"
+],
+[
+"13",
+"bhādrapadāsūdvi ganaḥ strī jitadhanī paṭuradātā ca",
+"心裡容易憂愁，聽伴侶的話；有錢，能幹，但不大方。",
+"憂愁來時，做一件具體的小事，比一直想有用。"
+],
+[
+"14",
+"vaktā sukhī prajāvān jita śatrurdhārmiko dvitīyāsu",
+"會說話，快樂，子女多，能勝過對手，守正道。",
+"你說話有份量，用來化解事情，比用來贏更好。"
+],
+[
+"14",
+"sampūrṇāṅgaḥ subhagaḥ śūraḥ śucirarthavān pauṣṇe",
+"身體健全，受人喜歡，勇敢，潔淨，富有。",
+"你的善意需要一點勇敢來保護。"
+]
+],
+"moon": [
+[
+"kṣipraprasādo'ṭanaḥ … śūro'ṅganā vallabhaḥ … mānī sahotthāgrajaḥ",
+"氣消得快，喜歡到處走；勇敢，受女性喜愛；自尊心強，常是手足裡的老大。",
+"你恢復得快，別人未必。走之前，看看對方好了沒。"
+],
+[
+"tyāgī kleśasahaḥ prabhuḥ … saubhāgyayuktaḥ kṣamī … sthirasuhṛn madhyāntya saukhyo gavi",
+"肯付出，吃得了苦，能作主；有福氣，能忍耐；朋友長久，中年以後越來越安樂。",
+"時間站在你這邊。能忍，也不代表每件事都該忍。"
+],
+[
+"śāstravid dūtaḥ … paṭumatirhāsyeṅgitadyūtavit … priya vāk … gīta priyo nṛtyavit",
+"懂典籍，能當使者；頭腦靈活，會看人臉色，懂玩笑與賭戲；說話好聽，愛音樂，會跳舞。",
+"你能在人和人之間傳話。別忘了說出自己的那一句。"
+],
+[
+"satsuhṛd daivajñaḥ pracurālayakṣayadhanaiḥ saṃyujyate candravat … suhṛd vatsalastoyodyānarataḥ",
+"有好朋友，懂命理；家產與錢財像月亮，有圓有缺；疼愛朋友，喜歡水邊和園子。",
+"心情和錢都有圓缺。圓的時候先存一點，留給缺的時候。"
+],
+[
+"kupyatyakārye ciram … tyāgavān vikrāntaḥ sthiradhīḥ sugarvitamanā māturvidheyo'rka bhe",
+"會為小事氣很久；肯付出，勇敢，心志堅定，很有傲氣，聽母親的話。",
+"你撐得起場面。小事讓它小，力氣留給大事。"
+],
+[
+"ślakṣṇaḥ satyarataḥ kalāsu nipuṇaḥ śāstrārthavid dhārmikaḥ … paradeśagaḥ priyavacāḥ",
+"溫和，喜愛真實，擅長技藝，懂典籍，守正道；會到外地去，說話好聽。",
+"你的細心是本事。對自己，也用同樣溫和的語氣。"
+],
+[
+"devabrāhmaṇasādhupūjanarataḥ prājñaḥ śuciḥ … krayavikrayeṣukuśalo … bandhūnām upakārakṛd viruṣitastyaktastu taiḥ",
+"敬重神和賢人，有智慧，潔淨；擅長買賣；幫助親人，卻可能被他們埋怨、疏遠。",
+"幫忙前先說好做到哪裡，比較不會好心換來委屈。"
+],
+[
+"janaka guru viyuktaḥ śaiśave vyādhitaśca … narapatikulapūjyaḥ piṅgalaḥ krūraceṣṭo … channa pāpo'lijātaḥ",
+"小時候和父親或老師分開，身體弱；後來受王室敬重；作風強硬，心裡藏著不好的念頭。",
+"你把很多事藏在心裡。找一個安全的地方，把它說出來。"
+],
+[
+"pitṛdhanastyāgī kavirvīryavān vaktā … karmodyataḥ śilpavit … na balāt samaiti ca vaśaṃ sāmnaika sādhyo'śvajaḥ",
+"得到父親的財，肯付出，能寫詩，會說話；做事積極，懂手藝；硬逼沒有用，好好說才聽。",
+"你知道自己不吃硬的那一套。別人也一樣，好好說。"
+],
+[
+"nityaṃ lālayati svadāra tanayān … gṛhītavacanaḥ saubhāgyayukto'lasaḥ … satvādhikaḥ kāvyakṛl lubdho",
+"疼愛伴侶和孩子；聽得進話，有福氣，但有點懶；意志強，能寫詩，也貪心。",
+"你撐得住很多事。休息不是懶，把它排進去。"
+],
+[
+"paravanitārthapāpanirataḥ kṣayavṛddhiyutaḥ priyakusumānulepanasuhṛd ghaṭajo'dhvasahaḥ",
+"會貪戀別人的伴侶和錢；運勢有起有落；喜歡花、香料和朋友；走得了遠路。",
+"起落是你的節奏。起的時候別太滿，落的時候別停下。"
+],
+[
+"abhibhavati sapatnān strījitaścārudṛṣṭirdyutinidhi-dhanabhogīpaṇḍitaścāntyarāśau",
+"能勝過對手，聽伴侶的話，眼睛美，享有財富，有學問。",
+"你柔軟，也有力量。答應別人之前，先問自己想不想。"
+]
+],
+"maya": [
+[
+"",
+"樹是雞蛋花。愛玩、放縱，很不受拘束的人。",
+"玩心是活力。先想好界線在哪裡。"
+],
+[
+"",
+"樹是雞蛋花。很放縱，說話不正經，路走得不好。",
+"隨風走很自在。每隔一陣子，看看風把你帶到哪裡。"
+],
+[
+"",
+"窮苦的人、獵人、平凡的人，路上沒有什麼。",
+"平凡的路也是路。你走過的，不需要別人來算有沒有。"
+],
+[
+"",
+"徵兆是會唱歌的鳥。有技藝，聰明，懂得很多。",
+"手藝要一直用才會在。把會的教給一個人。"
+],
+[
+"",
+"徵兆是響尾蛇，心像火；路不好，是會殺人的人。",
+"心裡的火可以取暖，也會燙人。先讓它慢下來。"
+],
+[
+"",
+"徵兆是貓頭鷹。會殺人，路很不好。",
+"古人怕這一天，今天的守日人卻說它是轉化。結束一件事，也可以是溫柔的。"
+],
+[
+"",
+"徵兆是金剛鸚鵡，樹是可可，爪上有血。",
+"你有力量。用之前，看看手邊有誰。"
+],
+[
+"",
+"喝醉的人；徵兆是狗，美洲豹的頭、狗的尾；話多，和人結怨，挑起爭端。",
+"話多的時候，留意哪一句是為了贏。"
+],
+[
+"",
+"徵兆是鯊魚。富有，但會失去孩子和妻子。",
+"古時候孩子常早逝，所以才這樣寫，不是在預言你的家人。可以提醒自己：錢之外，也把時間留給家人。"
+],
+[
+"",
+"不夠謹慎，也不明白道理，會挑起爭端。",
+"急著表態前，先問一句：我漏了什麼？"
+],
+[
+"",
+"徵兆是木匠和織工。很富有，走的路都很好，什麼都做得成，也很明理。",
+"什麼都做得成，更要選。先做你最想留下的那件。"
+],
+[
+"",
+"徵兆是山裡的鳥。富有，生來就是好人，非常好。",
+"好人也可以說不。你的好，要留得久。"
+],
+[
+"",
+"窮苦的人，平凡的人，可憐的人。",
+"這份抄本說它貧苦，今天的守日人卻說它有威信。起點不等於終點。"
+],
+[
+"",
+"美洲豹，戰士，爪上有血，嘴上有血，會殺人。",
+"力量不必一直露出來。知道自己有，就夠了。"
+],
+[
+"",
+"織布的人，非常好；說話快，說的是神聖的話。",
+"你的話有份量。說慢一點，別人才接得住。"
+],
+[
+"",
+"徵兆是獵人的神。小偷、戰士、會殺人，路不好。",
+"想要的東西，用你能大方說出來的方法拿。"
+],
+[
+"",
+"徵兆是啄木鳥。商人、旅人、治傷的人、木匠；很好，也很明理。",
+"你會的很多，都和「走出去、把事情修好」有關。先修一件。"
+],
+[
+"",
+"徵兆是一種叫 toh 的鳥。健康的人、治傷和退燒的人，也是戰士。",
+"你能切開問題，也能治好它。兩件都要做完。"
+],
+[
+"",
+"徵兆是羽毛鳥，樹是可可。寫字畫畫的人，出身高貴。",
+"把看到的寫下來或畫下來，那是你的位置。"
+],
+[
+"",
+"徵兆是鷹，會咬孩子。富有、明理，是戰士，也很好。",
+"你站得高，看得遠。對比你小的人，力道放輕。"
+]
+]
+}

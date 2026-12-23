@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "destiny", "runtimeExecutable": "node", "runtimeArgs": ["src/server.ts"], "port": 5178 },
+    { "name": "destiny-test", "runtimeExecutable": "node", "runtimeArgs": ["src/server.ts", "--port", "5179"], "port": 5179 },
+    { "name": "destiny-site", "runtimeExecutable": "node", "runtimeArgs": ["scripts/preview.mjs"], "port": 5180 }
+  ]
+}

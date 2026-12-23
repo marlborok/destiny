@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Destiny 視覺草圖</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--serif:"Noto Serif TC","PMingLiU",serif;--sans:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{font-family:var(--sans)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.s{display:none;min-height:100vh;position:relative;overflow:hidden}
+.s.on{display:grid}
+#sw{position:fixed;right:12px;bottom:12px;z-index:9;display:flex;background:#fff;color:#111;border:1px solid #111;font-size:14px}
+#sw button{width:40px;height:40px;text-align:center}#sw button[aria-current]{background:#111;color:#fff}
+
+/* 1 撕日曆 */
+#k1{background:#00734a;color:#f7f6f1;grid-template-columns:minmax(0,1fr) auto;gap:5vw;padding:0 6vw 0 5vw}
+.pad{position:relative;height:100vh;min-height:680px;max-width:860px;width:100%;justify-self:end}
+.bind{position:absolute;inset:0 0 auto;height:46px;background:#c8161d;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 15px var(--sans)}
+.stub{position:absolute;top:44px;left:0;right:0;height:16px;background:#e4e2d8;z-index:3}
+.sheet{position:absolute;inset:46px 0 34px;background:#f7f6f1;color:#17181a;padding:32px 30px 24px;display:grid;grid-template-rows:auto 1fr auto;transform-origin:12% 0;transition:transform .9s cubic-bezier(.5,0,.9,.6)}
+.sheet.gone{transform:translateY(120vh) rotate(16deg)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;border-bottom:3px solid;padding-bottom:8px;font-weight:700;font-size:20px}
+.top b{font:900 38px/1 var(--serif)}.top :last-child{text-align:right}
+.mid{display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+.v{writing-mode:vertical-rl;font:600 25px/1.5 var(--serif)}
+.num{font:400 min(74vh,46vw,660px)/.8 "Bodoni MT","Noto Serif TC",serif;text-align:center;color:#c8161d;letter-spacing:-.06em;margin-left:-.06em}
+.do{display:grid;grid-template-columns:auto 1fr auto 1fr;border-top:3px solid;border-bottom:1px solid}
+.do b{font:900 46px/1.3 var(--serif);padding:4px 14px 8px}.do b.y{color:#c8161d}.do b.n{color:#00734a;border-left:1px solid #17181a}
+.do p{align-self:center;line-height:1.5}
+.say{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:10px;font-size:15px}
+.wall{align-self:center;display:flex;flex-direction:row-reverse;gap:26px;font:900 clamp(30px,5.2vh,46px)/1.35 var(--serif);writing-mode:horizontal-tb}
+.wall p{writing-mode:vertical-rl}.wall nav{writing-mode:vertical-rl;font:500 17px/2.2 var(--sans)}
+.wall button{writing-mode:vertical-rl;font:700 18px var(--sans);background:#f7f6f1;color:#17181a;padding:18px 10px;align-self:flex-start}
+
+/* 2 轉乘圖 */
+#k2{background:#f2f5f7;color:#101418;grid-template-rows:auto 1fr auto;font-family:"Microsoft JhengHei",var(--sans)}
+.sign{background:#101418;color:#fff;display:flex;align-items:center;gap:28px;padding:16px 36px;font-size:21px;font-weight:700;flex-wrap:wrap}
+.sign .ar{background:#f2b700;color:#101418;font:700 32px/1 Bahnschrift;padding:6px 14px}.sign small{font:400 14px Bahnschrift;display:block;opacity:.75}
+.map{padding:10px 24px;overflow-x:auto;align-self:center}.map svg{display:block;width:100%;min-width:960px}
+.map text{font-weight:700;font-size:23px;fill:#101418}.map .en{font:400 13px Bahnschrift;fill:#4b555d}
+.board{background:#101418;color:#f2b700;display:grid;grid-template-columns:repeat(4,1fr);padding:22px 36px 30px;gap:24px}
+.board b{display:block;font-size:22px;color:#fff}.board i{font:400 14px Bahnschrift}
+
+/* 3 岩芯 */
+#k3{background:#1e2423;color:#dde0d8;grid-template-columns:minmax(0,1fr) 210px minmax(0,1.05fr);height:100vh;min-height:760px}
+#k3 .l{padding:6vh 4vw 5vh 5vw;display:flex;flex-direction:column;justify-content:space-between}
+#k3 h1{font:400 clamp(44px,5.5vw,84px)/1.15 "DFKai-SB",serif}
+#k3 .lab{background:#dde0d8;color:#1e2423;padding:16px 18px 18px;max-width:400px}
+.lab .id{font:14px Consolas,monospace;border-bottom:1px solid;padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between}
+.lab h2{font:400 38px/1.2 "DFKai-SB",serif}.lab p{line-height:1.7;margin-top:6px}
+#core{width:210px;height:100%;display:block}
+.ann{position:relative}.ann button{position:absolute;left:0;display:grid;grid-template-columns:56px 6.6em auto;gap:14px;align-items:center;transform:translateY(-50%);white-space:nowrap;padding:4px 0}
+.ann button::before{content:"";height:1px;background:#dde0d8;opacity:.55}
+.ann span{font:15px Consolas,monospace;color:#d9c23c}.ann b{font:400 25px "DFKai-SB",serif}.ann [aria-pressed=true]::before{height:5px;background:#d9c23c;opacity:1}
+
+/* 4 套印不準 */
+#k4{background:#f3f4ee;color:#15171c;grid-template-rows:auto 1fr auto auto;padding:30px 44px 26px;height:100vh;min-height:780px}
+.reg{position:absolute;width:26px;height:26px;border:1.5px solid #15171c;border-radius:50%}
+.reg::before,.reg::after{content:"";position:absolute;background:#15171c;left:50%;top:-8px;height:39px;width:1.5px}.reg::after{transform:rotate(90deg)}
+.inks{display:flex;gap:0;padding-left:44px;font-weight:700;font-size:15px;flex-wrap:wrap}.inks span{padding:7px 20px 8px 12px;border-top:12px solid var(--c);min-width:108px}
+.big{position:relative;align-self:center;height:min(47vh,30vw)}
+.ly{position:absolute;left:0;top:50%;font:900 min(47vh,30vw)/1 var(--sans);letter-spacing:-.05em;white-space:nowrap;color:var(--c);mix-blend-mode:multiply;transform:translate(var(--x),calc(-50% + var(--y)));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.ly.dot{color:transparent;background:radial-gradient(circle,var(--c) 42%,transparent 46%) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text}
+.al .ly{transform:translate(0,-50%)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;border-top:3px solid;padding-top:4px}
+.row>div{position:relative;height:112px}.row .ly{font-size:min(58px,5vw)}
+.cap{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding:14px 250px 0 0}.cap p{font-size:18px;line-height:1.6;max-width:34em}
+.cap button{background:#15171c;color:#f3f4ee;font-weight:700;padding:14px 24px}
+
+/* 5 一句話 */
+#k5{background:#062b26;color:#ff6a3d;align-items:center;padding:5vh 5vw 11vh}
+#k5 p{font:200 clamp(42px,7.9vw,126px)/1.24 var(--serif);letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+#k5 button{font-weight:900;letter-spacing:-.03em;display:inline;border-bottom:.035em solid transparent}
+#k5 button:hover,#k5 button[aria-expanded=true]{border-color:currentColor}
+#k5 span{font:400 .3em/1.6 var(--sans);letter-spacing:0;margin:0 .6em}#k5 span[hidden]{display:none}
+
+@media(max-width:800px){
+#k1{grid-template-columns:1fr;padding:0 14px 70px}.pad{height:88vh;min-height:600px}.sheet{padding:20px 14px}.v{font-size:19px}.top{font-size:15px}.top b{font-size:25px}.num{font-size:44vw}.do{grid-template-columns:auto 1fr}.do b{font-size:32px}.do b.n{border-left:0}.wall{justify-content:center}
+.board{grid-template-columns:1fr 1fr;padding-bottom:70px}.sign{padding:12px 16px;gap:14px;font-size:17px}
+#k3{grid-template-columns:104px 1fr;grid-template-rows:auto 600px auto;height:auto}#k3 .l{display:contents}#k3 h1{grid-column:1/-1;padding:28px 18px}#k3 .lab{grid-column:1/-1;grid-row:3;margin:18px 18px 70px}#core{width:104px;grid-row:2}.ann{grid-row:2}.ann button{grid-template-columns:18px 5.4em auto;gap:8px}.ann span{font-size:12px}.ann b{font-size:20px}
+#k4{padding:22px 16px 70px;height:auto;min-height:100vh}.inks{padding:36px 0 0}.inks span{min-width:0;padding-right:12px}.big{height:52vw}.ly{font-size:46vw}.row{grid-template-columns:1fr 1fr}.row .ly{font-size:12vw}.cap{grid-template-columns:1fr;padding:14px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<section class="s" id="k1"><div class="pad"><div class="bind"><span>DESTINY</span><span>每日一張</span></div><div class="stub"></div></div>
+<div class="wall"><p>命運不是一本厚書，<br>一天撕一張。</p><nav>底色　時間　此刻　平衡　活法　學習</nav><button id="tear">撕下今天</button></div></section>
+
+<section class="s" id="k2"><div class="sign"><span class="ar">↑</span><span>我的面向<small>My aspects</small></span><span>今年的時間<small>This year</small></span><span>此刻提問<small>Ask now</small></span></div>
+<div class="map"></div>
+<div class="board"><div><i>今天</i><b>平衡</b>尚未記錄</div><div><i>12 月</i><b>年度回顧</b>開放中</div><div><i>第 3 天</i><b>活法・道家</b>還有 4 天</div><div><i>隨時</i><b>小測驗</b>想搭再搭</div></div></section>
+
+<section class="s" id="k3"><div class="l"><h1>往下鑽<br>四千五百年</h1><div class="lab"></div></div><canvas id="core" role="img" aria-label="各門派依年代排列的岩芯"></canvas><div class="ann"></div></section>
+
+<section class="s" id="k4"><i class="reg" style="left:22px;top:26px"></i><i class="reg" style="right:22px;top:26px"></i>
+<div class="inks"></div><div class="big"></div><div class="row"></div>
+<div class="cap"><p><b>現況還可以時，你想試新的。</b>八字、紫微、馬雅曆也這樣說；占星說的是「守成」，所以印歪了。</p><button id="align" aria-pressed="false">試著對準</button></div></section>
+
+<section class="s" id="k5"><p></p></section>
+
+<div id="sw" role="group" aria-label="切換草圖"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// 1
+const jag=(n,h)=>'polygon(0 0,100% 0,'+Array.from({length:n+1},(_,i)=>`${100-i*100/n}% ${h+rnd()*(100-h)}%`).join(',')+')';
+$('.stub').style.clipPath=jag(70,35);
+const days=[[23,'星期三','WED','農曆十一月十五','庚子月　辛未日','望','留一段什麼都不做的時間','急著要一個答案','觜宿・鹿頭','10 Men・鷹'],[22,'星期二','TUE','農曆十一月十四','庚子月　庚午日','冬至','記下今天的狀態','替明天下結論','昴宿・刀','9 Ix・美洲豹']];
+$('.pad').insertAdjacentHTML('beforeend',days.map((d,i)=>`<article class="sheet" id="d${i}"><div class="top"><span>二〇二六</span><b>十二月</b><span>${d[1]} ${d[2]}</span></div><div class="mid"><div class="v">丙午年　${d[4]}</div><div class="num">${d[0]}</div><div class="v">${d[3]}　${d[5]==='望'?'':d[5]}</div></div><div><div class="do"><b class="y">宜</b><p>${d[6]}</p><b class="n">忌</b><p>${d[7]}</p></div><div class="say"><span>印度月宿　${d[8]}</span><span>馬雅曆　${d[9]}</span><span>太陽　摩羯</span></div></div></article>`).join(''));
+$('#tear').onclick=e=>{const g=$('#d1').classList.toggle('gone');e.target.textContent=g?'貼回今天':'撕下今天'};
+
+// 2：上下月台＝兩端，中間＝沒談到
+(()=>{const st=[['獨立自主','依附群體'],['外放','內斂'],['結構','彈性'],['轉換','守成'],['承擔','卸下'],['投入','保守']],Y={1:140,0:275,'-1':410};
+const ln=[['我','#101418',[1,-1,1,1,-1,0],12],['八字','#d7263d',[-1,-1,0,1,0,1],8],['紫微','#e8740c',[0,0,0,1,0,0],8],['占星','#0067b1',[1,0,0,-1,0,0],8],['印度','#f2b700',[0,1,1,0,1,0],8],['馬雅','#00855b',[0,0,0,1,0,0],8]];
+const x=i=>215+i*158,o=k=>(k-2.5)*12;let s='<svg viewBox="0 45 1200 475" role="img" aria-label="六條路線經過六個面向的路網圖">';
+ln.forEach(([n,c,p,w],k)=>{let d=`M96 ${Y[0]+o(k)}`,py=Y[0]+o(k),px=96;p.concat(0).forEach((v,i)=>{const y=Y[v]+o(k),X=i<6?x(i):1190,m=(px+X)/2,h=Math.min(Math.abs(y-py)/2,(X-px)/2-14);d+=` L${m-h} ${py} L${m+h} ${y} L${X} ${y}`;py=y;px=X});s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`});
+st.forEach(([a,b],i)=>[[1,a],[-1,b]].forEach(([v,t])=>{const on=ln.map((l,k)=>l[2][i]===v?k:-1).filter(k=>k>=0),y=Y[v];if(on.length){const t0=y+o(on[0])-10,t1=y+o(on.at(-1))+10;s+=`<rect x="${x(i)-10}" y="${t0}" width="20" height="${t1-t0}" rx="10" fill="#fff" stroke="#101418" stroke-width="4"/>`}else s+=`<circle cx="${x(i)}" cy="${y}" r="6" fill="#f2f5f7" stroke="#8b969e" stroke-width="3"/>`;
+s+=`<text x="${x(i)}" y="${v>0?y-58:y+76}" text-anchor="middle">${t}</text>`+(on.length>1?`<text class="en" x="${x(i)}" y="${v>0?y-84:y+97}" text-anchor="middle">${on.length} 線共站</text>`:'')}));
+ln.forEach(([n,c],k)=>{const y=[60,120,190,335,400,460][k];const yy=Y[0]+o(k);s+=`<rect x="14" y="${yy-0+(k-2.5)*22-15}" width="66" height="30" fill="${c}"/><text x="47" y="${yy+(k-2.5)*22+7}" text-anchor="middle" style="fill:${n==='印度'?'#101418':'#fff'};font-size:18px">${n}</text><path d="M80 ${yy+(k-2.5)*22} L96 ${yy}" stroke="${c}" stroke-width="4"/>`});
+$('.map').innerHTML=s+'</svg>'})();
+
+// 3
+const L=[['今天','0','#d9c23c','你','每寫下一筆，就沉積一層。'],['五大人格','約 40','#8d9a94','20 世紀','從描述性格的詞彙歸納而來。'],['塔羅','約 550','#b5672b','15 世紀北義大利','原本是紙牌遊戲，後來才用來占卜。'],['八字','約 1,000','#7d3f28','唐宋','用出生的干支，看一個人的季節。'],['印度占星','約 1,800','#c98f4e','西元後數百年間','同一片天空，換一把尺。'],['斯多葛','約 2,300','#52655f','西元前 300 年','分清由得了我，和由不得我的。'],['邏各斯','約 2,500','#7fb08a','西元前 500 年','變動之中，有可以理解的秩序。'],['易經','約 3,000','#1f7a5c','西周','六條線，六十四種處境。'],['Maat','約 4,500','#0f4a3a','西元前三千年紀','秩序需要人來維護。']];
+const pos=[.05,.15,.255,.37,.475,.585,.685,.79,.91],edge=[0,.1,.2,.31,.42,.53,.635,.735,.85,1];
+function core(){const c=$('#core'),w=c.clientWidth,H=c.clientHeight,r=devicePixelRatio||1;if(!w)return;c.width=w*r;c.height=H*r;const g=c.getContext('2d');g.scale(r,r);seed=7;
+L.forEach((l,i)=>{const y0=edge[i]*H,y1=edge[i+1]*H,a=5+rnd()*9,p=rnd()*6,f=.012+rnd()*.02,wave=(x,b)=>b+(i?a*Math.sin(x*f+p)+rnd()*2:0);g.fillStyle=l[2];g.beginPath();g.moveTo(0,H);for(let x=0;x<=w;x+=3)g.lineTo(x,wave(x,y0));g.lineTo(w,H);g.fill();
+for(let k=0;k<5;k++){g.strokeStyle=k%2?'#0003':'#fff2';g.lineWidth=1+rnd()*3;g.beginPath();const yy=y0+16+rnd()*(y1-y0-20);for(let x=0;x<=w;x+=4)g.lineTo(x,yy+a*.8*Math.sin(x*f+p)+rnd()*1.5);g.stroke()}
+for(let k=0;k<w*(y1-y0)/70;k++){g.fillStyle=rnd()>.5?'#0004':'#fff3';const q=rnd()*2.4;g.fillRect(rnd()*w,y0+12+rnd()*(y1-y0-8),q,q)}});
+const s=g.createLinearGradient(0,0,w,0);s.addColorStop(0,'#000b');s.addColorStop(.25,'#0000');s.addColorStop(.42,'#fff3');s.addColorStop(.6,'#0000');s.addColorStop(1,'#000c');g.fillStyle=s;g.fillRect(0,0,w,H)}
+$('.ann').innerHTML=L.map((l,i)=>`<button style="top:${pos[i]*100}%" aria-pressed="false"><span>${i?l[1]+' 年':'地表'}</span><b>${l[0]}</b></button>`).join('');
+const spec=i=>{const l=L[i];$('.lab').innerHTML=`<div class="id"><span>岩樣 ${String(i+1).padStart(2,'0')}</span><span>${l[3]}</span></div><h2>${l[0]}</h2><p>${l[4]}</p>`;$$('.ann button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+$$('.ann button').forEach((b,i)=>b.onclick=()=>spec(i));spec(7);
+
+// 4
+const C={八字:'#1f3fbf',紫微:'#ff5a47',馬雅:'#00835a',占星:'#ffc800',印度:'#e0218a'};delete C.印度;C.印度='#15a0b5';
+$('.inks').innerHTML=Object.entries(C).map(([n,c])=>`<span style="--c:${c}">${n}版</span>`).join('');
+const ly=(t,n,x,y,d)=>`<div class="ly${d?' dot':''}" style="--c:${C[n]};--x:${x};--y:${y}">${t}</div>`;
+$('.big').innerHTML=ly('守成','占星','.72em','.13em')+ly('轉換','八字','0px','0px')+ly('轉換','紫微','.022em','-.02em',1)+ly('轉換','馬雅','-.018em','.022em',1);
+$('.row').innerHTML=[[['獨立','占星','0px','0px'],['依附','八字','.5em','.3em']],[['內斂','八字','0px','0px'],['外放','印度','.6em','.32em']],[['結構','印度','0px','0px']],[['承擔','印度','0px','0px']],[['投入','八字','0px','0px']]].map(r=>`<div>${r.map(a=>ly(...a)).join('')}</div>`).join('');
+$('#align').onclick=e=>{const on=$('#k4').classList.toggle('al');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'讓它們分開':'試著對準'};
+
+// 5
+$('#k5 p').innerHTML='我想<wbr>#試新的|小測驗：現況還可以時，你選「想試新的」#，<wbr>#江河|八字日主壬：流動，不喜歡停在原地#<wbr>也這樣說，<wbr>#金牛|太陽金牛：穩定，重視累積#<wbr>卻要我<wbr>#留下|這一點，各派說法不一#。<wbr>今年輪到<wbr>#錢|八字的財星、紫微的財帛宮都談到資源#，<wbr>今天我還沒<wbr>#照顧自己|睡眠、飲食、活動、心情、環境、精力#。'.replace(/#([^#|]+)\|([^#]+)#/g,'<button aria-expanded="false">$1</button><span hidden>$2</span>');
+$$('#k5 button').forEach(b=>b.onclick=()=>{const s=b.nextElementSibling;s.hidden=!s.hidden;b.setAttribute('aria-expanded',!s.hidden)});
+
+const names=['撕日曆','轉乘圖','岩芯','套印不準','一句話'];
+$('#sw').innerHTML=names.map((n,i)=>`<button title="${n}" aria-label="草圖 ${i+1}：${n}">${i+1}</button>`).join('');
+const show=n=>{$$('.s').forEach((s,i)=>s.classList.toggle('on',i===n));$$('#sw button').forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));scrollTo(0,0);if(n===2)core()};
+$$('#sw button').forEach((b,i)=>b.onclick=()=>{location.hash=i+1});
+const go=()=>show(Math.min(5,Math.max(1,+location.hash.slice(1)||1))-1);onhashchange=go;onresize=()=>core();go();
+</script></body></html>
