@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { angles, longitudes } from '../src/astro.ts';
-import { natal, type Profile } from '../src/natal.ts';
+import { checkBorn, natal, type Profile } from '../src/natal.ts';
 import { portrait, relate, type Statement } from '../src/portrait.ts';
 import { toInstant } from '../src/time.ts';
 
@@ -25,6 +25,14 @@ test('台灣歷史夏令時間會扣回,八字時柱隨之改變', () => {
   assert.equal(toInstant({ year: 1982, month: 6, day: 1, hour: 11, minute: 30 }, 'Asia/Taipei').dstMinutes, 0);
   assert.equal(natal(at(1975, 6, 1, 11, 30)).bazi.pillars[3][1], '巳');
   assert.equal(natal(at(1982, 6, 1, 11, 30)).bazi.pillars[3][1], '午');
+});
+
+test('不存在的日期說明原因；還沒到的生日不能排盤', () => {
+  assert.throws(() => natal(at(1990, 2, 30, 10)), /1990 年 2 月只有 28 天/); assert.throws(() => natal(at(2000, 2, 30, 10)), /只有 29 天/);
+  assert.throws(() => natal(at(1990, 13, 1, 10)), /月份/); assert.throws(() => natal(at(1899, 1, 1, 10)), /年份/);
+  const now = new Date('2026-12-24T04:00:00Z'); // 台北中午 12 點
+  for (const p of [at(2026, 12, 24, 11, 59), at(2026, 12, 24, null), at(1990, 11, 5, 10)]) checkBorn(p, now);
+  for (const p of [at(2026, 12, 24, 12, 1), at(2026, 12, 25, null), at(2090, 1, 1, 0)]) assert.throws(() => checkBorn(p, now), /還沒到/);
 });
 
 test('時間不明:三柱、無上升宮位、月亮換座列出兩者', () => {

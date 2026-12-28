@@ -24,14 +24,15 @@ export function build(out = join(root, 'site')) {
   for (const [f, s] of Object.entries(code)) put('calc/' + f.replace('.ts', '.js'), stripTypeScriptTypes(s).replace(/(from\s+)'([^']+)'/g, (_, a, m) => {
     const to = swap[m] ?? (/^\.\/\w+\.ts$/.test(m) ? m.replace('.ts', '.js') : null); if (!to) throw new Error(`${f} 用了瀏覽器沒有的模組：${m}`); return `${a}'${to}'`; }));
 
-  for (const f of ['app.js', 'charts.js', 'style.css']) copyFileSync(join(root, 'web', f), join(out, f));
+  for (const f of ['app.js', 'charts.js', 'planets.js', 'venus.js', 'giants.js', 'mercury.js', 'far.js', 'pair.js', 'earth.js', 'milky.js', 'mine.js', 'solar.js', 'style.css']) copyFileSync(join(root, 'web', f), join(out, f));
   for (const f of ['api.js', 'worker.js']) copyFileSync(join(root, 'web/hosted', f), join(out, f));
   cpSync(join(root, 'web/tarot'), join(out, 'tarot'), { recursive: true });
+  cpSync(join(root, 'web/planets'), join(out, 'planets'), { recursive: true });
   let page = once(read('web/index.html'), '<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<meta name="referrer" content="no-referrer">\n<meta name="description" content="八字、紫微、占星、印度占星、馬雅曆、易經與塔羅，並排看各派怎麼說。計算都在你的瀏覽器裡進行。">`);
   page = once(page, '<main id="app"></main>', '<main id="app"><p>載入中…</p><noscript>這個網站的計算都在你的瀏覽器裡進行，需要開啟 JavaScript。</noscript></main>');
   put('index.html', page);
   const mit = /\/\*\*([\s\S]*?)\*\//.exec(read('node_modules/astronomy-engine/esm/astronomy.js'))[1].replace('@preserve', '').trim();
-  put('licenses.txt', `這個網站使用以下程式庫：\n\n===== astronomy-engine =====\n${mit}\n\n===== tyme4ts =====\nhttps://github.com/6tail/tyme4ts\n\n${read('node_modules/tyme4ts/LICENSE')}\n\n===== 牌面圖 =====\n1909 年萊德偉特塔羅，Pamela Colman Smith 繪，公領域，取自 Wikimedia Commons。\n`);
+  put('licenses.txt', `這個網站使用以下程式庫：\n\n===== astronomy-engine =====\n${mit}\n\n===== tyme4ts =====\nhttps://github.com/6tail/tyme4ts\n\n${read('node_modules/tyme4ts/LICENSE')}\n\n===== 牌面圖 =====\n1909 年萊德偉特塔羅，Pamela Colman Smith 繪，公領域，取自 Wikimedia Commons。\n\n===== 火星影像 =====\n火星全圖：NASA/JPL/USGS，Mars Viking Colorized Global Mosaic，公領域，本專案調過顏色並放大。\n火星影像：NASA/JPL/USGS，PIA00407，本專案縮小。\n\n===== 金星影像 =====\n雲底下的地形：NASA/JPL/USGS，Venus Magellan Global C3-MDIR Colorized Topographic Mosaic，公領域，本專案換過顏色、放大並銳化；入口的小圖也是用它畫的。\n\n===== 木星影像 =====\n木星全圖：NASA/JPL/Space Science Institute，PIA07782，本專案縮小。\n\n===== 水星影像 =====\n水星全圖：NASA/JHUAPL/ASU/Carnegie Science/USGS，MESSENGER MDIS Global Basemap BDR，本專案調亮並填補兩極；入口的小圖也是用它畫的。\n\n===== 冥王星影像 =====\n冥王星全圖：NASA/JHUAPL/SwRI/USGS，New Horizons LORRI MVIC Global Mosaic，本專案縮小；入口的小圖也是用它畫的，顏色是本專案後加的。\n\n===== 月亮影像 =====\n月亮全圖：NASA's Scientific Visualization Studio，CGI Moon Kit（Ernie Wright；月球勘測軌道飛行器相機團隊的資料），入口的小圖也是用它縮小的。\n\n===== 地球影像 =====\n地球全圖：NASA Earth Observatory，Blue Marble: Next Generation（2004 年 12 月，含海底地形），本專案縮小；入口的小圖也是用它畫的。\n\n===== 銀河影像 =====\n全天銀河：ESO/S. Brunier，The Milky Way panorama（eso0932a，https://www.eso.org/public/images/eso0932a/），CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），本專案轉正、縮小並調亮；入口的小圖也是用它裁的。\n`);
   return out;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) console.log('已產生 ' + build());

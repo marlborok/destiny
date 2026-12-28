@@ -1,8 +1,19 @@
 import { h, deg, sheet, sides, bazi, ziwei, astro, jyotish, maya, yijing, tarot, waiteView, tide, solar, lunar, kinship, EL, STEMS, BRANCH_EL } from './charts.js';
 import { api, HOSTED, FAILED } from './api.js';
+import { marsView, phrases } from './planets.js';
+import { giantsView } from './giants.js';
+import { mercuryView } from './mercury.js';
+import { farView, lookFirst } from './far.js';
+import { pairView } from './pair.js';
+import { earthView } from './earth.js';
+import { milkyView } from './milky.js';
+import { mineView, storyIn } from './mine.js';
+import { solarView } from './solar.js';
+import { venusView } from './venus.js';
 const app = document.getElementById('app'), statusEl = document.getElementById('status');
 /** 出生資料與所有結果只放在這些變數裡，不寫進電腦或瀏覽器；重新整理就清空。 */
-let state = { profile: null }, page = '', tab = 'overview', base = null, overviewData = null, yearData = null, momentData = null, learnData = null, quiz = null, quizResult = null, reask = null, timer;
+let state = { profile: null }, page = '', tab = 'overview', base = null, overviewData = null, yearData = null, momentData = null, learnData = null, quiz = null, quizResult = null, reask = null, stop = null, timer;
+let skyData = null, skyPlace = 0; // 看星星的地點，只記在這個變數裡
 let atlas = null, day = null, me = null, school = 'bazi', mode = 'birth', suit = '大', palacePick = null;
 const railEl = document.getElementById('rail'), bindEl = document.getElementById('bind-date');
 
@@ -14,11 +25,12 @@ const post = (path, data) => api('POST', path, { profile: state.profile, ...data
 async function act(fn, done) {
   try {
     const r = await fn();
-    if (r.stop) return showStop(r.stop);
+    if (r.stop) { stop = r.stop; page = 'stop'; }
     if (r.portrait) { state = r; me = yearData = null; await ready(); }
     if (r.overview) overviewData = r.overview;
     if (r.timeline) yearData = r;
     if (r.learn) learnData = r;
+    if (r.sky) skyData = r.sky;
     if (r.moment) momentData = r.moment;
     if (r.result) quizResult = r.result;
     const y = scrollY; render(); scrollTo(0, y);
@@ -26,12 +38,11 @@ async function act(fn, done) {
   } catch (e) { say(e.message || FAILED); }
 }
 
-function showStop(s) {
-  railEl.replaceChildren();
-  app.replaceChildren(h('section', { class: 'panel narrow stop' }, h('h1', {}, '先停一下'), h('p', {}, s.message),
+function stopView(s) {
+  return h('section', { class: 'panel narrow stop' }, h('h1', {}, '先停一下'), s.abroad && h('p', {}, s.abroad), h('p', {}, s.message),
     s.resources.map((r) => h('p', {}, h('a', { href: 'tel:' + r.phone.split('／')[0] }, r.phone), ` ${r.name}（${r.note}）`)),
-    h('p', { class: 'soft' }, '這裡不會存下任何文字。如果是系統誤會了，回去換個說法就可以繼續。'), h('button', { onclick: render }, '回到畫面')));
-  scrollTo(0, 0);
+    h('p', {}, s.elsewhere.text, h('a', { class: 'away', href: s.elsewhere.url, target: '_blank', rel: 'noreferrer' }, new URL(s.elsewhere.url).host)),
+    h('p', { class: 'soft' }, '這裡不會存下任何文字。如果是系統誤會了，回去換個說法就可以繼續。'), h('button', { onclick: () => { page = ''; render(); scrollTo(0, 0); } }, '回到畫面'));
 }
 
 function profileView() {
@@ -55,21 +66,33 @@ function profileView() {
     const c = place.value === 'custom'; custom.hidden = !c; for (const x of [name, lat, lon, tz]) x.disabled = !c;
   }
   sync();
-  return h('form', { class: 'panel narrow', autocomplete: 'off', onsubmit: (e) => {
-    e.preventDefault();
+  // 錯誤寫在出錯的欄位下面，直到重新填寫才消失
+  const problem = h('p', { class: 'wrong', id: 'wrong', role: 'alert' });
+  const clear = () => { problem.remove(); for (const x of [y, m, d, hr, lat, tz]) { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); } };
+  function wrong(text) {
+    clear();
+    const box = [[/年份|還沒到/, y], [/月份/, m], [/出生日期/, d], [/時間/, hr], [/經緯度/, lat], [/時區/, tz]].find(([re]) => re.test(text))?.[1];
+    problem.textContent = text;
+    if (!box || box.disabled) return submit.before(problem);
+    (box.closest('.row') ?? box.closest('label')).after(problem); box.setAttribute('aria-invalid', 'true'); box.setAttribute('aria-describedby', 'wrong'); box.focus();
+  }
+  const submit = h('div', { class: 'marks' }, h('button', { class: 'main' }, '排出命盤'), p && h('button', { type: 'button', onclick: () => { page = ''; render(); } }, '取消'));
+  return h('form', { class: 'panel narrow', autocomplete: 'off', oninput: clear, onsubmit: (e) => {
+    e.preventDefault(); clear();
     const x = base.places[place.value];
     const loc = x ? { place: x[0], lat: x[1], lon: x[2], tz: x[3] } : { place: name.value, lat: +lat.value, lon: +lon.value, tz: tz.value };
-    act(async () => { const r = await api('POST', 'profile', { profile: { dayBoundary: p?.dayBoundary, year: +y.value, month: +m.value, day: +d.value, hour: unknown.checked ? null : +hr.value, minute: unknown.checked ? null : +mi.value, gender: gender.value === 'none' ? null : gender.value, ...loc } }); page = ''; palacePick = null; tab = 'essence'; scrollTo(0, 0); return r; });
-  } }, p ? h('h1', {}, '出生資料') : [h('h1', {}, '本命使用說明書'), h('p', { class: 'cover' }, '各家版本不同，僅供參考。'), h('h2', {}, '出生資料')], h('p', {}, '這裡不會存下任何資料。重新整理或關掉頁面後，要再輸入一次。'), HOSTED && h('p', { class: 'soft' }, '計算都在你的瀏覽器裡進行，出生資料不會傳出去。這個網站放在 GitHub，它會記錄訪客的 IP 位址。'), h('p', { class: 'soft' }, '請填國曆與當時鐘面上的時間，夏令時間會自動換算。'),
+    api('POST', 'profile', { profile: { dayBoundary: p?.dayBoundary, year: +y.value, month: +m.value, day: +d.value, hour: unknown.checked ? null : +hr.value, minute: unknown.checked ? null : +mi.value, gender: gender.value === 'none' ? null : gender.value, ...loc } })
+      .then((r) => act(async () => { page = ''; palacePick = null; tab = 'essence'; scrollTo(0, 0); return r; }), (err) => wrong(err.message || FAILED));
+  } }, p ? h('h1', {}, '出生資料') : [h('h1', {}, '本命使用說明書'), h('p', { class: 'cover' }, '各家版本不同，僅供參考。'), h('h2', {}, '出生資料')], h('p', {}, '這裡不會存下任何資料。重新整理或關掉頁面後，要再輸入一次。'), HOSTED && h('p', { class: 'soft' }, '計算都在你的瀏覽器裡進行，出生資料不會傳出去。這個網站放在 GitHub，它會記錄訪客的 IP 位址。'), h('p', { class: 'soft' }, '請填國曆與當時鐘面上的時間，夏令時間會自動換算。這裡照鐘面時間排盤，沒有換算成「真太陽時」。'),
     h('div', { class: 'row' }, h('label', {}, '西元年', y), h('label', {}, '月', m), h('label', {}, '日', d)),
     h('label', {}, '性別', gender), h('p', { class: 'soft' }, '八字與紫微用性別和出生年，決定十年一段的大運、大限往前排還是往後排。'),
     h('label', {}, unknown, '不知道出生時間'), time, h('label', {}, '出生地', place), custom,
-    h('div', { class: 'marks' }, h('button', { class: 'main' }, '排出命盤'), p && h('button', { type: 'button', onclick: () => { page = ''; render(); } }, '取消')));
+    submit);
 }
 
 function card(s) {
   return h('article', { class: 'panel card' }, h('h3', {}, s.title), h('div', { class: 'soft' }, s.basis + (s.uncertain ? '(不確定)' : '')),
-    h('p', {}, s.text), h('details', { class: 'soft' }, h('summary', {}, '出處'), s.source));
+    h('p', {}, s.text), toStory(s), h('details', { class: 'soft' }, h('summary', {}, '出處'), s.source));
 }
 
 const SCHOOLS = [['bazi', '八字', 'bz'], ['ziwei', '紫微', 'zw'], ['astro', '占星', 'as']];
@@ -81,22 +104,22 @@ function relation(r) {
   return h('div', { class: 'relation' }, sides(r.poles, on(-1), on(1)), h('p', { class: 'soft' }, SCHOOLS.map(([k, name]) => r.by[k].length > 0 && `${name}：${r.by[k].map((id) => find(id).title).join('、')}。`).filter(Boolean).join('') + (EXPLAIN[r.type] ?? '')));
 }
 
+const collectQuiz = () => { for (const x of document.querySelectorAll('.quiz input:checked')) quiz.answers[+x.name.slice(1)] = +x.value; };
 /** 問卷：五頁、每頁十題。答案只留在這個頁面。 */
 function quizView() {
   const T = base.test, { answers, step } = quiz, from = step * 10;
-  const collect = () => { for (const x of document.querySelectorAll('.quiz input:checked')) answers[+x.name.slice(1)] = +x.value; };
-  const turn = (to) => { collect(); quiz.step = to; render(); scrollTo(0, 0); };
+  const turn = (to) => { collectQuiz(); quiz.step = to; render(); scrollTo(0, 0); };
   const toTest = () => document.getElementById('test')?.scrollIntoView();
   return h('form', { class: 'quiz', autocomplete: 'off', onsubmit: (e) => {
     e.preventDefault();
     if (step < 4) return turn(step + 1);
-    collect(); act(async () => { const r = await api('POST', 'test', { answers }); quiz = null; page = ''; return r; }).then(toTest);
+    collectQuiz(); act(async () => { const r = await api('POST', 'test', { answers }); quiz = null; page = ''; return r; }).then(toTest);
   } }, h('h1', {}, '五大人格問卷'), h('p', { class: 'soft' }, `第 ${from + 1}～${from + 10} 題，共 50 題。答案不會存下，重新整理就要重答。`),
     step === 0 && h('p', {}, '請描述現在平常的自己，不是希望成為的樣子。可以和你認識、同性別且年紀相近的人比一比。沒有好壞，也不必想太久。'),
     T.items.slice(from, from + 10).map(([t], k) => { const i = from + k; return h('fieldset', {}, h('legend', {}, `${i + 1}. ${t}`), h('div', { class: 'scale' }, T.scale.map((l, v) =>
       h('label', {}, h('input', { type: 'radio', name: `q${i}`, value: v + 1, required: true, checked: answers[i] === v + 1 }), h('span', {}, l))))); }),
     h('div', { class: 'marks' }, h('button', { class: 'main' }, step < 4 ? '下一頁' : '看結果'), step > 0 && h('button', { type: 'button', onclick: () => turn(step - 1) }, '上一頁'),
-      h('button', { type: 'button', onclick: () => { collect(); page = ''; render(); toTest(); } }, '先離開')));
+      h('button', { type: 'button', onclick: () => { collectQuiz(); page = ''; render(); toTest(); } }, '先離開')));
 }
 
 function testView() {
@@ -162,7 +185,7 @@ function readingPage(m) {
   return [h('header', {}, h('div', {}, h('h1', {}, m.trial ? '試試看' : m.question), h('div', { class: 'soft' }, m.trial ? '這次沒有寫問題，結果只是示範。' : '看完就好，這裡不會存下來。')), h('button', { onclick: again }, m.trial ? '回到提問' : '再問一件事')),
     m.thought && h('p', { class: 'pre' }, h('strong', {}, '解讀前的想法：'), m.thought), m.note && h('p', { class: 'panel', role: 'note' }, m.note), m.reading && readingView(m.reading), m.tarot && tarotView(m.tarot),
     m.reading && m.tarot && h('p', { class: 'soft' }, '兩邊說的是同一件事，還是不同的面向？相同不代表比較準，因為兩套象徵都很寬。'),
-    !m.trial && h('section', {}, h('h2', {}, '它提醒了我什麼'), h('p', {}, '看到結果的那一刻，你是鬆一口氣，還是失望？有沒有一件自己就能做的小事？'))];
+    !m.trial && h('section', {}, h('h2', {}, '它提醒了我什麼'), h('p', {}, '看到結果的那一刻，你是鬆一口氣，還是失望？有沒有一件自己就能做的小事？')), helpLine()];
 }
 
 function momentView() {
@@ -173,7 +196,7 @@ function momentView() {
   if (reask) method.value = reask.m;
   function sync() { const on = method.value === 'number'; numField.hidden = !on; num.required = on; num.disabled = !on; }
   sync();
-  const cast = (trial) => act(async () => { reask = { q: q.value, t: t.value, m: method.value }; const r = await api('POST', 'moment', { trial, question: q.value, thought: t.value, method: method.value, number: num.disabled ? '' : num.value }); if (r.moment && !trial) reask = null; return r; }).then(() => momentData && scrollTo(0, 0));
+  const cast = (trial) => act(async () => { reask = { q: q.value, t: t.value, m: method.value }; const r = await api('POST', 'moment', { trial, question: q.value, thought: t.value, method: method.value, number: num.disabled ? '' : num.value }); if (r.moment && !trial) reask = null; return r; }).then(() => (momentData || page === 'stop') && scrollTo(0, 0));
   return [
     h('header', {}, h('div', {}, h('h1', {}, '此刻'), h('div', { class: 'soft' }, '卦和牌給的是一個角度，不是答案。'))),
     h('form', { class: 'ask', autocomplete: 'off', onsubmit: (e) => { e.preventDefault(); cast(false); } },
@@ -181,9 +204,11 @@ function momentView() {
       field('解讀前，我自己目前的想法（選填）', t), field('方式', method), numField,
       h('div', { class: 'marks' }, h('button', { class: 'main' }, '開始'), h('button', { type: 'button', onclick: () => cast(true) }, '不寫問題，先試試看')),
       h('p', { class: 'soft gap-s' }, '問題和結果都不會存下。')),
-    HOSTED && h('p', { class: 'soft gap refs' }, '如果你正處在難熬的時候，不必一個人撐。可以打', base.help.map((r, i) => [i > 0 && '、', h('a', { href: 'tel:' + r.phone.split('／')[0] }, `${r.name} ${r.phone}`), `（${r.note}）`]), '，也可以找一個信任的人陪你。台灣以外，請撥打當地的求助電話。'),
+    helpLine(),
   ];
 }
+/** 字句偵測抓不到含蓄的說法，所以網站版在提問頁與結果頁都固定附上求助電話。 */
+const helpLine = () => HOSTED && h('p', { class: 'soft gap refs' }, '如果你正處在難熬的時候，不必一個人撐。可以打', base.help.map((r, i) => [i > 0 && '、', h('a', { href: 'tel:' + r.phone.split('／')[0] }, `${r.name} ${r.phone}`), `（${r.note}）`]), '，也可以找一個信任的人陪你。台灣以外，請撥打當地的求助電話。');
 
 let compareField = 'cause';
 const tieShown = new Set(['root', 'passed']);
@@ -209,6 +234,7 @@ function learnView() {
     h('h2', {}, '課程'), h('div', { class: 'cards' }, K.lessons.map((l) => fold(l.id, h('strong', {}, l.title), l.parts.map(([a, b]) => [h('h3', {}, a), h('p', {}, b)]), h('p', {}, '相關門派：', l.cards.map((c) => [jump(c), ' '])), h('p', {}, h('strong', {}, '想一想：'), l.ask)))),
     h('h2', {}, '各派有沒有關聯？'), h('p', {}, '點一個門派，看它和誰有關；點一條線，看理由。「平行」是想法相近，但沒有往來的證據。'), map,
     h('h2', {}, '各派在哪裡交會'), h('p', {}, V.answer),
+    solarView(learnData.solar, door),
     h('div', { class: 'cards' }, V.meetings.map((m) => h('details', { class: 'panel fold' }, h('summary', {}, h('strong', {}, m.title)),
       h('dl', {}, m.voices.map(([id, t]) => [h('dt', {}, jump(id)), h('dd', {}, t)])), h('p', {}, h('strong', {}, '不同之處：'), m.differ), m.tab && h('button', { onclick: () => goTab(m.tab) }, m.use)))),
     h('h3', { class: 'gap' }, '合不起來的地方'), h('p', { class: 'soft' }, '這些差異保留下來，不替你選邊。'), h('dl', { class: 'apart' }, V.apart.map(([q, t]) => [h('dt', {}, q), h('dd', {}, t)])),
@@ -218,6 +244,32 @@ function learnView() {
   ];
 }
 const unfolded = new Set();
+const PLANETS = { mars: [marsView, 'mars-nasa.jpg', '看火星的故事'], venus: [venusView, 'venus-globe.jpg', '看金星的故事', '圖是雷達量出的地形'], giants: [giantsView, 'giants-globe.jpg', '看木星與土星的故事', '圖裡的土星是電腦畫的'], mercury: [mercuryView, 'mercury-globe.jpg', '看水星的故事'], far: [farView], pair: [pairView], earth: [earthView, 'earth-globe.jpg', '看地球的故事', '真實的全圖'], milky: [milkyView, 'milky-globe.jpg', '看銀河的故事', '照片：ESO/S. Brunier'] };
+const STORY_OF = { sun: 'pair', moon: 'pair', mercury: 'mercury', venus: 'venus', mars: 'mars', jupiter: 'giants', saturn: 'giants', uranus: 'far', neptune: 'far', pluto: 'far', earth: 'earth' };
+/** 銀河不是一顆星，不在 STORY_OF 裡，直接用自己的名字。 */
+const openStory = async (id) => { const k = STORY_OF[id] ?? id; if (k === 'far') lookFirst(id); await openTab('learn', k); scrollTo(0, 0); };
+/** 占星或印度占星談到某顆星時，附上那顆星的故事。 */
+const toStory = (x) => { const id = storyIn(x), S = id && STORY[id]; return S && h('button', { type: 'button', class: 'link', onclick: () => openStory(id) }, S); };
+const STORY = { sun: '太陽的故事', moon: '月亮的故事', mercury: '水星的故事', venus: '金星的故事', mars: '火星的故事', jupiter: '木星的故事', saturn: '土星的故事', uranus: '天王星的故事', neptune: '海王星的故事', pluto: '冥王星的故事', earth: '上升和地球的故事' };
+/** 太陽系圖裡，點一顆星之後要說什麼、通到哪裡。太陽和月亮除了自己的一頁，也能回到「今日」裡的那一段。 */
+function door(id) {
+  const k = STORY_OF[id] ?? id, own = learnData.solar.stars[id], [, img, label, note] = PLANETS[k], S = learnData.stories[k];
+  // 同一頁裡的星各有自己的介紹和圖；三顆遠的星，點哪顆就先看哪顆
+  if (own) return { title: own[0], text: own[1], label: own[2], note: own[3], img: `./planets/${id}-globe.jpg`, open: () => openStory(id), also: own[4] && [own[4], () => toToday(id)] };
+  return { title: S.title, text: S.tease, img: `./planets/${img}`, note, label, open: () => openStory(id) };
+}
+/** 到「今日」裡的太陽或月亮那一段。 */
+const toToday = async (id) => { await openTab('overview'); document.getElementById(id)?.scrollIntoView({ block: 'start' }); };
+const toPair = () => h('button', { onclick: async () => { await openTab('learn', 'pair'); scrollTo(0, 0); } }, '看太陽和月亮的故事');
+/** 只有木星與土星要從出生那天算起，其他星球不送生日。 */
+const skyOf = (planet, place) => api('POST', 'sky', { planet, place, ...(planet === 'giants' && { profile: state.profile }) });
+/** 行星的故事。換地點時只重算今晚的天空，不重畫整頁。 */
+const planetPage = () => PLANETS[page][0](learnData.stories[page], skyData, {
+  places: base.places, place: skyPlace, change: async (i) => { try { ({ sky: skyData } = await skyOf(skyData.planet, i)); skyPlace = i; } catch (e) { say(e.message || FAILED); } return skyData; },
+  today: toToday, mine: page !== 'milky' && mineView(Object.keys(STORY_OF).filter((id) => STORY_OF[id] === page), { P: state.portrait, me, A: atlas, T: learnData.solar.mine, born: state.profile.year, today: day.date === day.today, edit: editProfile,
+    toEssence: () => goTab('essence'), toToday: (ids) => toToday(['sun', 'moon'].includes(ids[0]) ? ids[0] : 'flow') }),
+  back: () => { const last = seen[at - 1]; last?.tab === 'learn' && last.page === '' ? history.back() : goTab('learn'); },
+});
 
 const FIVE = [...SCHOOLS, ['jyotish', '印度占星', 'jy'], ['maya', '馬雅曆', 'my']];
 /** 日曆翻頁。撕下的那張會掉下去，露出下一天。 */
@@ -321,7 +373,7 @@ function outline(O) {
 }
 
 /** 太陽與月亮共用的版面：一行說法、依門派分組、出處、左標題右內容、古文、事實與說法。 */
-const sayLine = (x) => h('div', { class: 'item' }, h('strong', {}, x.title), h('p', {}, x.text), h('div', { class: 'soft' }, x.basis));
+const sayLine = (x) => h('div', { class: 'item' }, h('strong', {}, x.title), h('p', {}, x.text), h('div', { class: 'soft' }, x.basis), toStory(x));
 const grouped = (list) => [...new Set(list.map((x) => x.school))].map((k) => h('div', { class: 'also' }, h('h4', {}, k), h('div', {}, list.filter((x) => x.school === k).map(sayLine))));
 const fromBooks = (list) => { const t = [...new Set(list.map((x) => x.source).filter(Boolean))]; return t.length > 0 && h('details', { class: 'soft' }, h('summary', {}, '出處'), t.map((x) => h('p', {}, x))); };
 const part = (title, about, ...kids) => h('section', { class: 'layer' }, h('div', { class: 'when' }, h('h3', {}, title), h('p', { class: 'soft' }, about)), h('div', {}, kids));
@@ -340,7 +392,7 @@ function sunView(S, T, tideData, label) {
     meeting('兩者相遇', S),
     h('h3', { class: 'gap' }, `八字：${T.element}在一年裡的潮汐`), h('p', { class: 'soft' }, `你的日主是${T.stem}${T.element}，在四季裡有起有落。這裡的潮汐是比喻，不是海的潮汐。`), tide(T, tideData, label),
     h('h3', { class: 'gap' }, '印度：從你的月亮數到太陽'), S.india.map(classic), h('p', { class: 'soft gap-s' }, S.differ),
-    oldTexts('三段古文，看著同一個太陽', S.quotes), factOrClaim(S),
+    oldTexts('三段古文，看著同一個太陽', S.quotes), factOrClaim(S), toPair(),
   ];
 }
 
@@ -352,7 +404,7 @@ function moonView(M, label) {
     part('你出生時的月亮', '各派用它談你的心。', grouped(M.natal), fromBooks(M.natal), h('p', { class: 'soft gap-s' }, M.without)),
     part(`${label}的月亮`, '這一段每個人都一樣。', grouped(M.today), fromBooks(M.today)),
     meeting('兩個月亮相遇', M), M.india.map(classic), h('p', { class: 'soft gap-s' }, M.differ),
-    oldTexts('三段古文，看著同一個月亮', M.quotes), factOrClaim(M),
+    oldTexts('三段古文，看著同一個月亮', M.quotes), factOrClaim(M), toPair(),
   ];
 }
 
@@ -386,11 +438,11 @@ function overviewView() {
   ];
 }
 
-const openTab = (t) => act(async () => {
-  tab = t; page = '';
+const openTab = (t, p = '') => act(async () => {
+  tab = t; page = p;
   // 重新取得當天：隔夜沒關頁面會換成新的一天
   if (t === 'overview' || t === 'essence') { ({ day, me } = await post('day', day.date === day.today ? {} : { date: day.date })); return post('overview'); }
-  if (t === 'learn') return api('GET', t);
+  if (t === 'learn') { const [k, s] = await Promise.all([api('GET', t), PLANETS[p] ? skyOf(p, skyPlace) : {}]); return { ...k, ...s }; }
   return t === 'time' ? post('year', { year: yearData?.detail.year ?? Math.max(new Date().getFullYear(), state.profile.year) }) : {};
 });
 const tabs = () => h('nav', { 'aria-label': '畫面' }, [['essence', '本命'], ['overview', '今日'], ['time', '時間'], ['portrait', '圖譜'], ['moment', '此刻'], ['learn', '學習']].map(([k, t]) =>
@@ -406,7 +458,7 @@ function timeView() {
     return h('tr', { class: cls }, h('th', { scope: 'row' }, label), list.map((d) => h('td', { colspan: d.n, class: 'span' }, d.v ?? '未填性別')));
   };
   const hasZiwei = D.statements.some((s) => s.school === 'ziwei');
-  const card = (s) => h('article', { class: 'panel card' }, h('h3', {}, s.title), h('div', { class: 'soft' }, s.basis + (s.uncertain ? '（不確定）' : '')), h('p', {}, s.text), h('details', { class: 'soft' }, h('summary', {}, '出處'), s.source));
+  const card = (s) => h('article', { class: 'panel card' }, h('h3', {}, s.title), h('div', { class: 'soft' }, s.basis + (s.uncertain ? '（不確定）' : '')), h('p', {}, s.text), toStory(s), h('details', { class: 'soft' }, h('summary', {}, '出處'), s.source));
   const col = (k, name, empty) => { const list = D.statements.filter((s) => s.school === k); return h('section', { class: { bazi: 'east', ziwei: 'star', astro: 'west' }[k] }, h('h3', {}, name), h('div', { class: 'cards' }, list.length ? list.map(card) : h('p', { class: 'soft' }, empty))); };
   const title = (id) => D.statements.find((s) => s.id === id).title;
   const when = (iso) => new Date(iso).toLocaleDateString('zh-TW');
@@ -463,8 +515,8 @@ function atlasView() {
     yijing: () => yijing(A), tarot: () => tarot(A, suit, (x) => { suit = x; set(mode); }), bigfive: testView, compare: compareView,
   }[school]();
   const more = {
-    bazi: () => [h('details', {}, h('summary', {}, '十神的數量'), h('table', { class: 'mini-t' }, h('tbody', {}, Object.entries(P.bazi.groups).map(([k, v]) => h('tr', {}, h('th', { scope: 'row' }, A.groups[k][0]), h('td', {}, String(v)))))), h('p', { class: 'soft' }, '這裡月支會加重計算，日主自己不算，所以和圖上的字數不同。')), P.compare && boundaryView(P), boneView(P)],
-    ziwei: () => P.compare && boundaryView(P),
+    bazi: () => [h('details', {}, h('summary', {}, '十神的數量'), h('table', { class: 'mini-t' }, h('tbody', {}, Object.entries(P.bazi.groups).map(([k, v]) => h('tr', {}, h('th', { scope: 'row' }, A.groups[k][0]), h('td', {}, String(v)))))), h('p', { class: 'soft' }, '這裡月支會加重計算，日主自己不算，所以和圖上的字數不同。')), solarNote(P), P.compare && boundaryView(P), boneView(P)],
+    ziwei: () => [P.palaces && solarNote(P), P.compare && boundaryView(P)],
     astro: () => h('details', {}, h('summary', {}, '星體位置表'), h('table', { class: 'mini-t' }, h('tbody', {}, P.astro.angles && h('tr', {}, h('th', { scope: 'row' }, '上升'), h('td', {}, P.signs[Math.floor(P.astro.angles.asc / 30)]), h('td', {}, deg(P.astro.angles.asc)), h('td', {}, '第 1 宮')),
       P.astro.bodies.map((b) => h('tr', {}, h('th', { scope: 'row' }, b.name), h('td', {}, b.signs.map((x) => P.signs[x]).join('或')), h('td', {}, P.known ? deg(b.lon) : '約 ' + deg(b.lon)), h('td', {}, b.house ? `第 ${b.house} 宮` : '')))))),
     jyotish: () => [h('p', { class: 'gap-s' }, `你的 9 個星體與交點裡，有 ${P.jyotish.moved} 個換了星座。`), h('details', {}, h('summary', {}, '哪一邊才對？'), P.jyotish.notes.map((n) => h('p', {}, n)))],
@@ -486,6 +538,12 @@ function atlasView() {
   ];
 }
 
+/** 時辰採用鐘面時間，說清楚沒有換算真太陽時，以及誰會受影響。 */
+const solarNote = (P) => P.known && h('details', {}, h('summary', {}, '時辰用的是哪一種時間？'),
+  h('p', {}, '用出生地當時的鐘面時間；如果當時實施夏令時間，會先扣回來。沒有再換算成「真太陽時」。'),
+  h('p', {}, '真太陽時以太陽實際走到的位置為準，太陽在正南或正北最高點時是中午 12 點。它和鐘面時間的差距來自兩個地方：出生地和時區標準經線每差 1 度，差 4 分鐘；地球繞太陽的速度與傾斜，一年之中再差最多約 16 分鐘。在台灣，兩者合計最多差二十多分鐘。'),
+  h('p', {}, '有些排法會換算，有些不會。如果你出生在時辰交界附近（單數整點前後，例如 9 點、11 點），換算後時柱與紫微的命宮可能不同，可以兩種都對照看看。占星與印度占星直接用出生的那一刻計算，不受影響。'));
+
 /** 稱骨：只列數字、原詩與白話，不用圖形表示輕重。 */
 function boneView({ bone: B }) {
   if (!B) return h('section', {}, h('h2', {}, '稱骨'), h('p', {}, '稱骨要有出生時辰才能算。'));
@@ -505,12 +563,44 @@ function compareView() {
 const footer = () => h('footer', { class: 'soft' }, h('p', {}, '資料只留在這個頁面，不會存下。重新整理就會清空。'), h('div', { class: 'marks' },
   h('button', { class: 'link', onclick: editProfile }, '修改出生資料'), h('button', { class: 'link', onclick: () => location.reload() }, '清空，重新輸入')), HOSTED && h('p', { class: 'soft refs' }, h('a', { href: './licenses.txt' }, '使用的程式庫與授權')));
 
+/**
+ * 「上一頁」回到前一個畫面。走過的畫面只記在這個變數裡；瀏覽器的紀錄只放編號，不放出生資料、問題或結果。
+ * RUN 用來認出重新整理以前留下的舊紀錄，遇到就跳過。
+ */
+const RUN = Math.random(), seen = [];
+let at = -1, going = 0;
+const nowView = () => ({ page: state.profile ? page : 'profile', tab, school: tab === 'portrait' ? school : null, step: page === 'quiz' ? quiz?.step : null, momentData: tab === 'moment' ? momentData : null });
+function remember() {
+  const v = nowView(), last = seen[at];
+  if (last && Object.keys(v).every((k) => v[k] === last[k])) return;
+  if (last && history.state?.run !== RUN) history.replaceState({ run: RUN, at }, ''); // 停在舊紀錄上時，先換成這一次的
+  at += 1; seen.length = at; seen.push(v);
+  if (at === 0) history.replaceState({ run: RUN, at }, ''); else history.pushState({ run: RUN, at }, '');
+}
+addEventListener('popstate', async (e) => {
+  if (!e.state) return;
+  if (e.state.run !== RUN) return history.back();
+  if (page === 'quiz' && quiz) collectQuiz();
+  at = e.state.at;
+  if (seen[at].page === 'quiz' && !quiz) Object.assign(seen[at], { page: '', step: null }); // 問卷已經交出去了
+  const v = seen[at], turn = ++going;
+  if (v.tab === 'portrait') school = v.school;
+  if (v.tab === 'moment') momentData = v.momentData;
+  if (v.step !== null && quiz) quiz.step = v.step;
+  await openTab(v.tab, v.page);
+  if (turn === going) scrollTo(0, v.y ?? 0);
+});
+history.scrollRestoration = 'manual';
+// 換畫面時舊內容已經不在，所以平常就記下捲到哪裡
+addEventListener('scroll', () => { if (seen[at]) seen[at].y = scrollY; }, { passive: true });
+
 function render() {
-  const form = page === 'quiz' && quiz ? quizView() : !state.profile || page === 'profile' ? profileView() : null;
-  const view = form ?? [tab === 'essence' && overviewData ? essenceView() : tab === 'overview' && overviewData ? overviewView() : tab === 'learn' && learnData ? learnView() : tab === 'moment' ? momentView() : tab === 'time' && yearData ? timeView() : atlasView(), footer()];
+  remember();
+  const form = page === 'stop' && stop ? stopView(stop) : page === 'quiz' && quiz ? quizView() : !state.profile || page === 'profile' ? profileView() : null;
+  const view = form ?? [tab === 'essence' && overviewData ? essenceView() : tab === 'overview' && overviewData ? overviewView() : tab === 'learn' && PLANETS[page] && learnData && skyData?.planet === page ? planetPage() : tab === 'learn' && learnData ? learnView() : tab === 'moment' ? momentView() : tab === 'time' && yearData ? timeView() : atlasView(), footer()];
   app.replaceChildren(...[view].flat(Infinity).filter(Boolean));
   railEl.replaceChildren(...(form ? [] : [tabs(), h('p', { class: 'motto', 'aria-hidden': 'true' }, '命運不是一本厚書，', h('br'), '一天撕一張。')]));
-  const at = app.querySelector('.index [aria-current]'); if (at) at.parentElement.scrollLeft = at.offsetLeft - 60; // 窄螢幕時讓目前的門派露出來
+  const on = app.querySelector('.index [aria-current]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 60; // 窄螢幕時讓目前的門派露出來
   bindEl.textContent = day ? `${day.today.replaceAll('-', '/')}` : '';
 }
 async function start() {

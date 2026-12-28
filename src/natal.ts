@@ -16,7 +16,12 @@ export interface Profile {
 export function validateProfile(p: Profile): void {
   const int = (n: unknown, a: number, b: number) => Number.isInteger(n) && (n as number) >= a && (n as number) <= b;
   const d = new Date(Date.UTC(p.year, p.month - 1, p.day));
-  if (!int(p.year, 1900, 2100) || d.getUTCMonth() + 1 !== p.month || d.getUTCDate() !== p.day) throw new Error('出生日期不正確（可用 1900–2100 年）');
+  if (!int(p.year, 1900, 2100)) throw new Error('出生年份不正確（可用 1900 年到今天）');
+  if (!int(p.month, 1, 12)) throw new Error('出生月份不正確（1 到 12）');
+  if (d.getUTCMonth() + 1 !== p.month || d.getUTCDate() !== p.day) {
+    const days = new Date(Date.UTC(p.year, p.month, 0)).getUTCDate();
+    throw new Error(`出生日期不正確：${p.year} 年 ${p.month} 月只有 ${days} 天`);
+  }
   if ((p.hour === null) !== (p.minute === null)) throw new Error('時間要完整填寫，或選擇不知道');
   if (p.hour !== null && !(int(p.hour, 0, 23) && int(p.minute, 0, 59))) throw new Error('出生時間不正確');
   if (![undefined, null, 'male', 'female'].includes(p.gender)) throw new Error('性別欄位不正確');
@@ -24,6 +29,12 @@ export function validateProfile(p: Profile): void {
   if (!Number.isFinite(p.lat) || Math.abs(p.lat) > 66 || !Number.isFinite(p.lon) || Math.abs(p.lon) > 180) throw new Error('經緯度不正確（緯度限 ±66 度）');
   if (typeof p.place !== 'string' || p.place.length > 60) throw new Error('地點名稱不正確');
   try { new Intl.DateTimeFormat('en', { timeZone: p.tz }); } catch { throw new Error('時區不正確'); }
+}
+
+/** 還沒到的時間不能當生日。不知道時間時，只看出生地的那一天開始了沒有。 */
+export function checkBorn(p: Profile, now: Date): void {
+  const known = p.hour !== null, { utc } = toInstant({ year: p.year, month: p.month, day: p.day, hour: known ? p.hour! : 12, minute: known ? p.minute! : 0 }, p.tz);
+  if (utc.getTime() - (known ? 0 : 432e5) > now.getTime()) throw new Error('這個出生日期還沒到，請檢查年、月、日');
 }
 
 /** 年、月柱依節氣的實際瞬間（曆法庫以 UTC+8 表示）；日、時柱依當地標準時間。 */

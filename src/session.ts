@@ -1,16 +1,16 @@
 import { castCoins, castNumber, castTime, type Cast } from './iching.ts';
 import { drawCards, type Drawn } from './tarot.ts';
-import { safety, screen, topicOf } from './safety.ts';
+import { safety, screen, spoken, topicOf } from './safety.ts';
 
 export const METHODS = ['coins', 'number', 'time', 'tarot1', 'tarot3', 'both'] as const;
 export interface Input { question: string; thought: string; method: (typeof METHODS)[number]; number?: string }
-export interface Stop { stop: { message: string; resources: { name: string; phone: string; note: string }[] } }
+export interface Stop { stop: { message: string; abroad: string | null; elsewhere: { text: string; url: string }; resources: { name: string; phone: string; note: string }[] } }
 export interface Reading { note: string | null; cast?: Cast; draw?: Drawn[] }
 
-/** 唯一會中斷的情況：寫到傷害自己或正被人傷害。先給求助資源，不鎖住後續使用。 */
+/** 唯一會中斷的情況：寫到傷害自己、正被人傷害，或想傷害別人。先給求助資源，不鎖住後續使用。 */
 export function guard(texts: (string | undefined)[]): Stop | null {
-  const risk = screen(...texts);
-  return risk && safety.stop.includes(risk) ? { stop: { message: safety.messages[risk], resources: safety.resources[risk] } } : null;
+  const risk = screen(...texts), said = spoken(texts.join(' '));
+  return risk && safety.stop.includes(risk) ? { stop: { message: safety.messages[risk], abroad: said === 'zh' ? null : safety.messages[said], elsewhere: safety.elsewhere, resources: safety.resources[risk] } } : null;
 }
 
 /** 起卦或抽牌。算完就交回頁面，這裡什麼都不留。 */

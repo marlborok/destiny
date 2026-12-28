@@ -8,10 +8,12 @@ const { values } = parseArgs({ options: { port: { type: 'string', default: '5178
 const port = Number(values.port);
 const root = new URL('..', import.meta.url);
 const STATIC: Record<string, [string, string]> = {
-  '/': ['web/index.html', 'text/html'], '/app.js': ['web/app.js', 'text/javascript'], '/api.js': ['web/api.js', 'text/javascript'], '/charts.js': ['web/charts.js', 'text/javascript'], '/style.css': ['web/style.css', 'text/css'],
+  '/': ['web/index.html', 'text/html'], '/app.js': ['web/app.js', 'text/javascript'], '/api.js': ['web/api.js', 'text/javascript'], '/charts.js': ['web/charts.js', 'text/javascript'], '/planets.js': ['web/planets.js', 'text/javascript'], '/venus.js': ['web/venus.js', 'text/javascript'], '/giants.js': ['web/giants.js', 'text/javascript'], '/mercury.js': ['web/mercury.js', 'text/javascript'], '/far.js': ['web/far.js', 'text/javascript'], '/pair.js': ['web/pair.js', 'text/javascript'], '/earth.js': ['web/earth.js', 'text/javascript'], '/milky.js': ['web/milky.js', 'text/javascript'], '/mine.js': ['web/mine.js', 'text/javascript'], '/solar.js': ['web/solar.js', 'text/javascript'], '/style.css': ['web/style.css', 'text/css'],
 };
 // 牌面圖：只開放 00～77 這 78 個檔名
 for (let i = 0; i < 78; i++) { const f = `tarot/${String(i).padStart(2, '0')}.jpg`; STATIC['/' + f] = ['web/' + f, 'image/jpeg']; }
+
+for (const f of ['planets/mars-map.jpg', 'planets/mars-nasa.jpg', 'planets/venus-map.jpg', 'planets/venus-globe.jpg', 'planets/jupiter-map.jpg', 'planets/giants-globe.jpg', 'planets/mercury-map.jpg', 'planets/mercury-globe.jpg', 'planets/mars-small.jpg', 'planets/jupiter-small.jpg', 'planets/mercury-small.jpg', 'planets/pluto-map.jpg', 'planets/uranus-globe.jpg', 'planets/neptune-globe.jpg', 'planets/pluto-globe.jpg', 'planets/moon-map.jpg', 'planets/moon-small.jpg', 'planets/moon-globe.jpg', 'planets/sun-globe.jpg', 'planets/earth-map.jpg', 'planets/earth-small.jpg', 'planets/earth-globe.jpg', 'planets/milky-sky.jpg', 'planets/milky-core.jpg', 'planets/milky-face.jpg', 'planets/milky-globe.jpg']) STATIC['/' + f] = ['web/' + f, 'image/jpeg'];
 
 async function body(req: IncomingMessage): Promise<any> {
   const chunks: Buffer[] = []; let size = 0;
